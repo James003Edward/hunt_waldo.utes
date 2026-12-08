@@ -1,0 +1,11 @@
+# Editor settings
+.vscode/
+
+# Windows metadata
+Thumbs.db
+Desktop.ini
+
+# Local runtime/log artifacts
+*.RPT
+*.mdmp
+*.tmp
