@@ -53,7 +53,7 @@ class Mission
 	randomSeed=16076502;
 	class Intel
 	{
-		briefingName="coop14 Hunt Waldo v1.4";
+		briefingName="coop14 Hunt Waldo v1.5";
 		briefingDescription="by Bon_Inf*";
 		startWeather=0.39999998;
 		forecastWeather=0.25;
@@ -1319,7 +1319,7 @@ class Mission
 					rank="COLONEL";
 					skill=1;
 					text="Waldo";
-					init="Cap = this addAction [""Capture"",""scripts\capture.sqf"",[this],5,true]; InitWaldo = [this] execVM ""scripts\initWaldo.sqf""; this addEventHandler [""Killed"",{WaldoKiller = _this select 1}]";
+					init="this setIdentity ""Waldo""; (group this) setGroupId [""Russky""]; Russky = group this; Cap = this addAction [""Capture"",""scripts\capture.sqf"",[this],5,true]; InitWaldo = [this] execVM ""scripts\initWaldo.sqf""; this addEventHandler [""Killed"",{WaldoKiller = _this select 1}]";
 				};
 			};
 		};

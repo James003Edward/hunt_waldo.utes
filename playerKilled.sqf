@@ -222,8 +222,10 @@ camDestroy _camera;
 
 //---------------------------------------------------------------------------------//
 
-if (!isNil "CLY_savedLoadout" && !isNil "CLY_fnc_registerLoadoutRespawn") then {
-	[player] call CLY_fnc_registerLoadoutRespawn;
+if (!isNil "CLY_savedLoadout") then {
+	if (!isNil "CLY_fnc_registerLoadoutRespawn") then {
+		[player] call CLY_fnc_registerLoadoutRespawn;
+	};
 	[player] execVM "bon_loadoutpresets\cly_restoreloadout.sqf";
 };
 

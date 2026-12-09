@@ -63,6 +63,14 @@ class CfgMusic
 };
 class CfgIdentities
 {
+	class Waldo
+	{
+		name="Waldo";
+		face="Face59";
+		glasses="None";
+		speaker="Male03RU";
+		pitch=0.97;
+	};
 	class Alpha1_1
 	{
 		name="Phillipes (Alpha 1-1)";
@@ -481,7 +489,7 @@ class CfgIdentities
 	};
 	class Herrera
 	{
-		name="Herrera ";
+		name="Herrera";
 		face="default";
 		glasses="Delta_Glasses";
 		speaker="Male05EN";

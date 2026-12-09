@@ -119,6 +119,7 @@ if ("SPR_start" in _this) then {
 	_side = side _unit;
 	_grp = group _unit;
 	_player = false;
+	_onShip = false;
 	if (_unit == player) then {_player = true};
 	if (_unit in list jsrs_sea_1) then {_onShip = true};
 	if ("SPR_lives" in _this) then {
@@ -414,6 +415,15 @@ if ("SPR_start" in _this) then {
 		_spawn = _startPos select 0;
 		_mDir = _startPos select 1;
 	};
+	if (!isNil "CarrierRespawn") then {
+		if (!CarrierRespawn) then {
+			_spawnPos = format ["respawn_%1",playerSide];
+			if ((markerType _spawnPos) != "") then {
+				_spawn = getMarkerPos _spawnPos;
+				_mDir = markerDir _spawnPos;
+			};
+		};
+	};
 	if ((count _spawn) == 0) then {
 		_spawn = _pos;
 		_mDir = getDir _dead;
@@ -522,7 +532,14 @@ if ("SPR_start" in _this) then {
 
 	if (player == vehicle player) then {_form = "CAN_COLLIDE"} else {_form = "CARGO"};
 	_unit = _grp createUnit [_type, _spawn, [], 0, _form];
-	if _onShip then {_unit setPosASL [(getPosASL _unit) select 0, (getPosASL _unit) select 1, ((getPosASL _unit) select 2) + 14.9];_unit disableAi "MOVE";};
+	_onCarrierRespawn = true;
+	if (!isNil "CarrierRespawn") then {_onCarrierRespawn = CarrierRespawn;};
+	if (_onShip && _onCarrierRespawn) then {
+		_unit setPosASL [(getPosASL _unit) select 0, (getPosASL _unit) select 1, ((getPosASL _unit) select 2) + 14.9];
+		_unit disableAi "MOVE";
+	} else {
+		_unit enableAI "MOVE";
+	};
 	if (isNull _unit) then {
 		_grp = createGroup _side;
 		_lead = true;
@@ -655,6 +672,13 @@ if ("SPR_start" in _this) then {
 		};
 	};
 	
+	// If respawn moved off the carrier, keep AI movement enabled.
+	if (!isNil "CarrierRespawn") then {
+		if (!CarrierRespawn) then {
+			_unit enableAI "MOVE";
+		};
+	};
+
 	// add here any custom scripts to be run at unit after resapwning, if you dont want to use the init option.
 	// _null = _unit execVM "example_custom_script.sqf";
 	// _unit addAction ["Switch on generator", "activate_generator.sqs"];

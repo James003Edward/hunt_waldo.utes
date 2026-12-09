@@ -34,6 +34,8 @@ _getPresetByName = {
 
 _groupUnits = units _group;
 if (count _groupUnits == 0) exitWith {};
+_isPlayerGroup = (_group == group player);
+_playerEquipHandle = nil;
 
 _orderedUnits = [leader _group] + (_groupUnits - [leader _group]);
 _presetByIndex = [
@@ -59,7 +61,18 @@ for "_i" from 0 to ((count _orderedUnits) - 1) do {
     if (not isNull _unit) then {
         _preset = [_presetName] call _getPresetByName;
         if (count _preset > 0) then {
-            [_unit, _preset] execVM "bon_loadoutpresets\bon_equip.sqf";
+            _handle = [_unit, _preset] execVM "bon_loadoutpresets\bon_equip.sqf";
+            if (_unit == player) then {
+                _playerEquipHandle = _handle;
+            };
         };
     };
 } forEach _assignments;
+
+if (_isPlayerGroup) then {
+    if !(isNil "_playerEquipHandle") then {
+        waitUntil {scriptDone _playerEquipHandle};
+    };
+	[player] execVM "bon_loadoutpresets\cly_saveloadout.sqf";
+};
+

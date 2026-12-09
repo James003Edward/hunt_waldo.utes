@@ -5,6 +5,7 @@ if (ari_available<1) exitWith {
 
 disableSerialization;
 
+ari_type = "";
 _oldpos = position AriTarget;
 _dlg = createDialog "XD_ArtilleryDialog";
 _fcDialog = uiNamespace getVariable "D_ARTI_DISP";

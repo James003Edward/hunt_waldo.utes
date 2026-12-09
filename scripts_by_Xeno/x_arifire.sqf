@@ -1,7 +1,7 @@
 private ["_aritype", "_targetpos", "_center_x", "_center_y", "_radius", "_angle", "_x1", "_y1", "_height", "_type", "_number_shells", "_arix", "_ariy", "_ang", "_posf", "_posb", "_posl", "_posr", "_wp_array", "_strenght", "_i", "_j", "_shell", "_xo", "_pos", "_pod", "_helper_bomb"];
 if (!isServer) exitWith {};
 
-if (({alive _x} count [Kan1,Kan2,Kan3,Kan4]) == 0) exitWith {};
+if (({alive _x} count [Kan1,Kan2,Kan3,Kan4]) == 0) exitWith {PAPABEAR = [side player, "HQ"] sideChat "Artillery has been destroyed.";};
 
 ari_available = false; publicVariable "ari_available";
 _aritype = _this;
@@ -137,7 +137,7 @@ switch (ari_type) do {
 		};
 	};
 
-sleep 1500 + random 60;
+sleep 300 + random 60;
 ari_available = true;
 publicVariable "ari_available";
 
