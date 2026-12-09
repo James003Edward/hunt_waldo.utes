@@ -16,7 +16,7 @@ class Header
 onLoadMission =" Hunt Waldo by Bon_Inf* ";
 onLoadIntroTime = false;
 onLoadMissionTime = false;
-disabledAI=1;
+disabledAI=0;
 
 respawn=3;
 respawnDelay=15;

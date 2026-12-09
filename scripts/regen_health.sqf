@@ -1,14 +1,16 @@
 //////////////////////////////////////////////////////////////////
 // [_unit,_armorPercent] execVM "scripts\regen_health.sqf";
-private ["_unit","_armor","_recovery","_newDamage"];
+private ["_unit","_armor","_recovery","_newDamage","_armorPercent"];
 _unit = _this select 0;
 _armorPercent = _this select 1;
 _armor = _armorPercent/100;
 
-//hintSilent parsetext format ["<t size='0.85' color='#00bbff' align='left'>Regen Script Started for: </t><t size='0.85' color='#00bbff' align='left'> %1</t>", name _unit];
-	
+if (_unit == player) then {
+	hintSilent parsetext format ["<t size='0.85' color='#00bbff' align='left'>Regen Script Started for: </t><t size='0.85' color='#00bbff' align='left'> %1</t>", name _unit];
+};
+
 _unit addEventHandler ["Respawn", {
-	private ["_unit", "_corpse"];
+	private ["_unit", "_corpse", "_armorPercent"];
 	_unit = _this select 0;
 	_corpse = _this select 1;
 	[_unit,_armorPercent] execVM "scripts\regen_health.sqf";

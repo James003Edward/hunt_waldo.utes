@@ -75,7 +75,7 @@ switch (typeOf _unit) do
 [_unit] execVM (BON_RECRUIT_PATH+"init_newunit.sqf");
 [_unit] execVM "cly_addweapon\cly_unitweapons.sqf";
 [_unit] execVM "Cly_addweapon\cly_unlimited.sqf";
-[_unit] execVM "scripts\regen_health.sqf";
+[_unit,20] execVM "scripts\regen_health.sqf";
 [_unit] execVM "scripts\markerID.sqf";
 /*******************************************************/
 

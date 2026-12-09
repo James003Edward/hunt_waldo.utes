@@ -137,8 +137,11 @@ switch (ari_type) do {
 		};
 	};
 
-sleep 300 + random 60;
+sleep 60 + random 10;
 ari_available = true;
 publicVariable "ari_available";
+
+PAPABEAR = [side player, "HQ"] sideChat "Artillery is available.";
+hint "";
 
 if (true) exitWith {};

@@ -2381,7 +2381,7 @@ class Mission
 	};
 	class Sensors
 	{
-		items=22;
+		items=23;
 		class Item0
 		{
 			position[]={1366.8873,15.885103,1011.2068};
@@ -2742,6 +2742,22 @@ class Mission
 			name="safety_fence_1_1_1_1_1";
 			expCond="(({ (((getPosASL _x) select 2) < 7) && (_x isKindOf ""Man"") && (alive _x) } count thisList) > 0)";
 			expActiv="_null = [thisList] spawn { private [""_list"",""_men"",""_respawn""]; _list = +(_this select 0); _men = []; { if ((alive _x) && (_x isKindOf ""Man"") && (((getPosASL _x) select 2) < 7)) then { _men set [count _men, _x]; }; } forEach _list; { _x allowDamage false; } forEach _men; sleep 6;        _respawn = getMarkerPos ""respawn_west_1""; { if (alive _x) then { _x setPosASL [(_respawn select 0), (_respawn select 1), 16]; _x setDir -90; _x allowDamage true; }; } forEach _men; };";
+			class Effects
+			{
+			};
+		};
+		class Item22
+		{
+			position[]={4208.4634,28.912012,3052.8955};
+			a=500;
+			b=500;
+			activationBy="EAST";
+			timeoutMin=20;
+			timeoutMid=20;
+			timeoutMax=20;
+			interruptable=1;
+			age="UNKNOWN";
+			expActiv="{ if (alive _x && side _x == east) then { _x setDamage 1; };  } forEach (thisList + [Radio1]);";
 			class Effects
 			{
 			};

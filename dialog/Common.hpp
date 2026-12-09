@@ -764,6 +764,14 @@ class RscMap {
 
 	class Task {
 		icon = "\ca\ui\data\map_waypoint_ca.paa";
+		iconCreated = "#(argb,8,8,3)color(1,1,1,1)";
+		iconCanceled = "#(argb,8,8,3)color(0,0,1,1)";
+		iconDone = "#(argb,8,8,3)color(0,0,0,1)";
+		iconFailed = "#(argb,8,8,3)color(1,0,0,1)";
+		colorCreated[] = {1,1,1,1};
+		colorCanceled[] = {1,1,1,1};
+		colorDone[] = {1,1,1,1};
+		colorFailed[] = {1,1,1,1};
         size = 20;
         color[] = {0, 0.900000, 0, 1};
 		importance = "1.2 * 16 * 0.05";

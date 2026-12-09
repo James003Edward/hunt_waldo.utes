@@ -1,5 +1,5 @@
 private ["_oldpos", "_dlg", "_fcDialog", "_pos"];
-if (ari_available<1) exitWith {
+if (!(missionNamespace getVariable ["ari_available", true])) exitWith {
 	PAPABEAR = [side player, "HQ"] sideChat "Artillery not available...";
 };
 
