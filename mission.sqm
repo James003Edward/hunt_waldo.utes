@@ -53,7 +53,7 @@ class Mission
 	randomSeed=16076502;
 	class Intel
 	{
-		briefingName="coop14 Hunt Waldo v1.5";
+		briefingName="coop14 Hunt Waldo";
 		briefingDescription="by Bon_Inf*";
 		startWeather=0.39999998;
 		forecastWeather=0.25;
@@ -2751,12 +2751,13 @@ class Mission
 			position[]={4208.4634,28.912012,3052.8955};
 			a=500;
 			b=500;
-			activationBy="EAST";
 			timeoutMin=20;
 			timeoutMid=20;
 			timeoutMax=20;
 			interruptable=1;
 			age="UNKNOWN";
+			text="ARTY_MASH_TEST";
+			name="ARTY_MASH_TEST";
 			expActiv="{ if (alive _x && side _x == east) then { _x setDamage 1; };  } forEach (thisList + [Radio1]);";
 			class Effects
 			{
