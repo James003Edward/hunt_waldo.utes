@@ -53,7 +53,7 @@ class Mission
 	randomSeed=16076502;
 	class Intel
 	{
-		briefingName="coop14 Hunt Waldo";
+		briefingName="coop14 Hunt Waldo 1.6";
 		briefingDescription="by Bon_Inf*";
 		startWeather=0.39999998;
 		forecastWeather=0.25;
