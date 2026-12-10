@@ -1,0 +1,2832 @@
+version=11;
+class Mission
+{
+	addOns[]=
+	{
+		"CAAir2_UH1Y",
+		"utes",
+		"cacharacters2",
+		"ca_missions_alternativeinjurysimulation",
+		"ca_missions_garbagecollector",
+		"camisc3",
+		"ca_highcommand",
+		"ca_modules_clouds",
+		"CAWheeled",
+		"warfarebuildings",
+		"CATracked2_T90",
+		"CAWheeled2_LAV25",
+		"CATracked2_2S6M_Tunguska",
+		"CATracked2_BMP3",
+		"CAWater",
+		"CAWheeled2_GAZ39371",
+		"caweapons",
+		"caweapons_warfare_weapons",
+		"CAAir",
+		"CAAir2_F35B",
+		"ca_modules_marta",
+		"camisc_e",
+		"ca_modules_functions",
+		"cawheeled_e_hmmwv"
+	};
+	addOnsAuto[]=
+	{
+		"ca_missions_garbagecollector",
+		"cacharacters2",
+		"ca_modules_clouds",
+		"CAWheeled",
+		"CATracked2_2S6M_Tunguska",
+		"CATracked2_BMP3",
+		"CAWheeled2_GAZ39371",
+		"CATracked2_T90",
+		"caweapons",
+		"ca_modules_marta",
+		"ca_modules_functions",
+		"CAAir2_UH1Y",
+		"camisc3",
+		"CAAir",
+		"warfarebuildings",
+		"CAWheeled2_LAV25",
+		"CAWater",
+		"camisc_e",
+		"utes"
+	};
+	randomSeed=16076502;
+	class Intel
+	{
+		briefingName="coop14 Hunt Waldo v1.5";
+		briefingDescription="by Bon_Inf*";
+		startWeather=0.39999998;
+		forecastWeather=0.25;
+		year=2009;
+		month=6;
+		day=20;
+		hour=6;
+		minute=40;
+	};
+	class Groups
+	{
+		items=43;
+		class Item0
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1416.5061,0.45002958,960.88196};
+					id=1;
+					side="LOGIC";
+					vehicle="GarbageCollector";
+					leader=1;
+					skill=0.60000002;
+				};
+			};
+		};
+		class Item1
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1364.7292,15.885103,991.53961};
+					azimut=180;
+					id=4;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="Carrier";
+					synchronizations[]={1};
+				};
+			};
+		};
+		class Item2
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1414.8334,-99,975.98877};
+					azimut=180;
+					id=3;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="Server";
+					synchronizations[]={1};
+				};
+			};
+		};
+		class Item3
+		{
+			side="CIV";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={2093.4282,25.823889,4324.082};
+					special="NONE";
+					id=5;
+					side="CIV";
+					vehicle="Citizen1";
+					leader=1;
+					skill=0.2;
+					text="Gravedigger";
+					init="this addeventhandler [""hit"", {_this select 0 setdamage 0}]; this addeventhandler  [""dammaged"", {_this select 0 setdamage 0}];";
+					description="Dummy, sorgt dafuer dass Leichen im Boden versinken";
+				};
+			};
+		};
+		class Item4
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1416.2484,0.091431588,948.29285};
+					id=6;
+					side="LOGIC";
+					vehicle="BIS_clouds_Logic";
+					leader=1;
+					skill=0.60000002;
+				};
+			};
+		};
+		class Item5
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=6;
+				class Item0
+				{
+					position[]={1375.8008,15.885099,944.06372};
+					azimut=270;
+					id=7;
+					side="WEST";
+					vehicle="USMC_Soldier_SL";
+					player="PLAY CDG";
+					leader=1;
+					rank="LIEUTENANT";
+					skill=1;
+					text="Bravo1_1";
+					init="this setIdentity ""Bravo1_1""; (group this) setGroupId [""Bravo""]; Bravo = group this; this disableAI ""MOVE""; {_x setPosASL (getPosASL _x)} forEach units this;";
+					description="Bravo 1 Squad Leader";
+				};
+				class Item1
+				{
+					position[]={1375.8108,15.885099,939.3222};
+					azimut=-97.5662;
+					id=10;
+					side="WEST";
+					vehicle="USMC_Soldier_LAT";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Bravo1_3";
+					init="this setIdentity ""Bravo1_3""; this disableAI ""MOVE""";
+					description="Bravo 3 Anti-Tank";
+				};
+				class Item2
+				{
+					position[]={1375.8715,15.885099,954.77362};
+					azimut=270;
+					id=9;
+					side="WEST";
+					vehicle="USMC_Soldier_LAT";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Bravo1_4";
+					init="this setIdentity ""Bravo1_4""; this disableAI ""MOVE""";
+					description="Bravo 4 Anti-Tank";
+				};
+				class Item3
+				{
+					position[]={1375.8557,15.885099,949.23096};
+					azimut=270;
+					id=8;
+					side="WEST";
+					vehicle="USMC_Soldier_LAT";
+					player="PLAY CDG";
+					rank="SERGEANT";
+					skill=1;
+					text="Bravo1_2";
+					init="this setIdentity ""Bravo1_2""; this disableAI ""MOVE""";
+					description="Bravo 2 Anti-Tank";
+				};
+				class Item4
+				{
+					position[]={1375.8082,15.885099,934.03137};
+					azimut=270;
+					id=100;
+					side="WEST";
+					vehicle="USMC_Soldier_Medic";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Bravo1_5";
+					init="this setIdentity ""Bravo1_5""; this disableAI ""MOVE""";
+					description="Bravo 5 Corpsman";
+				};
+				class Item5
+				{
+					position[]={1375.9078,15.885099,959.75494};
+					azimut=270;
+					id=116;
+					side="WEST";
+					vehicle="USMC_SoldierS_Engineer";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Bravo1_6";
+					init="this setIdentity ""Bravo1_6""; this disableAI ""MOVE""";
+					description="Bravo 6 Engineer";
+				};
+			};
+			class Waypoints
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1375.1731,15.885099,944.04541};
+					combatMode="RED";
+					formation="LINE";
+					speed="NORMAL";
+					combat="AWARE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item6
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1375.0972,15.885103,968.6145};
+					azimut=177.692;
+					id=16;
+					side="WEST";
+					vehicle="USMC_Soldier_Pilot";
+					player="PLAY CDG";
+					leader=1;
+					rank="MAJOR";
+					skill=1;
+					text="Foxtrot1_2";
+					init="this setIdentity ""Foxtrot1_2""; (group this) setGroupId [""Foxtrot2""]; Foxtrot2 = group this; this disableAI ""MOVE""";
+					description="Foxtrot1_2 Pilot Reserve";
+				};
+			};
+		};
+		class Item7
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=6;
+				class Item0
+				{
+					position[]={1372.4883,15.885099,944.04205};
+					azimut=270;
+					id=11;
+					side="WEST";
+					vehicle="USMC_Soldier_SL";
+					player="PLAY CDG";
+					leader=1;
+					rank="LIEUTENANT";
+					skill=1;
+					text="Alpha1_1";
+					init="this setIdentity ""Alpha1_1""; (group this) setGroupId [""Alpha""]; Alpha = group this; this disableAI ""MOVE""; {_x setPosASL (getPosASL _x)} forEach units this;";
+					description="Alpha 1 Squad Leader";
+				};
+				class Item1
+				{
+					position[]={1372.4401,15.885099,939.32587};
+					azimut=270;
+					id=14;
+					side="WEST";
+					vehicle="USMC_Soldier_LAT";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Alpha1_3";
+					init="this setIdentity ""Alpha1_3""; this disableAI ""MOVE""";
+					description="Alpha 3 Anti-Tank";
+				};
+				class Item2
+				{
+					position[]={1372.4756,15.885099,954.79309};
+					azimut=270;
+					id=13;
+					side="WEST";
+					vehicle="USMC_Soldier_LAT";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Alpha1_4";
+					init="this setIdentity ""Alpha1_4""; this disableAI ""MOVE""";
+					description="Alpha 4 Anti-Tank";
+				};
+				class Item3
+				{
+					position[]={1372.3781,15.885099,949.29321};
+					azimut=270;
+					id=12;
+					side="WEST";
+					vehicle="USMC_Soldier_AT";
+					player="PLAY CDG";
+					rank="SERGEANT";
+					skill=1;
+					text="Alpha1_2";
+					init="this setIdentity ""Alpha1_2""; this disableAI ""MOVE""";
+					description="Alpha 2 Anti-Tank";
+				};
+				class Item4
+				{
+					position[]={1372.4304,15.885099,934.0625};
+					azimut=270;
+					id=99;
+					side="WEST";
+					vehicle="USMC_Soldier_Medic";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Alpha1_5";
+					init="this setIdentity ""Alpha1_5""; this disableAI ""MOVE""";
+					description="Alpha 5 Corpsman";
+				};
+				class Item5
+				{
+					position[]={1372.384,15.885099,959.6936};
+					azimut=270;
+					id=117;
+					side="WEST";
+					vehicle="USMC_SoldierS_Engineer";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Alpha1_6";
+					init="this setIdentity ""Alpha1_6""; this disableAI ""MOVE""";
+					description="Alpha 6 Engineer";
+				};
+			};
+			class Waypoints
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1371.8635,15.885099,944.01306};
+					combatMode="RED";
+					formation="LINE";
+					speed="NORMAL";
+					combat="AWARE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item8
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1380.038,15.885103,968.62335};
+					azimut=180;
+					id=17;
+					side="WEST";
+					vehicle="USMC_SoldierS_Sniper";
+					player="PLAY CDG";
+					leader=1;
+					rank="LIEUTENANT";
+					skill=0.60000002;
+					text="Foxtrot1_4";
+					init="this setIdentity ""Foxtrot1_4""; (group this) setGroupId [""Foxtrot4""]; Foxtrot4 = group this; this disableAI ""MOVE""";
+					description="Foxtrot4 Sniper Reserve";
+				};
+			};
+		};
+		class Item9
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1377.621,15.885103,968.5871};
+					azimut=180;
+					id=15;
+					side="WEST";
+					vehicle="USMC_SoldierS_Engineer";
+					player="PLAY CDG";
+					leader=1;
+					rank="CAPTAIN";
+					skill=1;
+					text="Foxtrot1_3";
+					init="this setIdentity ""Foxtrot1_3""; (group this) setGroupId [""Foxtrot3""]; Foxtrot3 = group this; this disableAI ""MOVE""";
+					description="Foxtrot1_3 Engineer Reserve";
+				};
+			};
+		};
+		class Item10
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=14;
+				class Item0
+				{
+					position[]={3965.8096,14.741198,2977.4077};
+					id=23;
+					side="EAST";
+					vehicle="RU_Soldier_SL";
+					leader=1;
+					rank="LIEUTENANT";
+					skill=0.59999996;
+				};
+				class Item1
+				{
+					position[]={3968.8096,14.521189,2972.4077};
+					id=24;
+					side="EAST";
+					vehicle="RU_Soldier_MG";
+					rank="SERGEANT";
+					skill=0.46666664;
+				};
+				class Item2
+				{
+					position[]={3970.8096,14.673582,2972.4077};
+					id=25;
+					side="EAST";
+					vehicle="RU_Soldier_AT";
+					rank="SERGEANT";
+					skill=0.46666664;
+				};
+				class Item3
+				{
+					position[]={3972.8096,14.873594,2972.4077};
+					id=26;
+					side="EAST";
+					vehicle="RU_Soldier_LAT";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item4
+				{
+					position[]={3974.8096,15.073576,2972.4077};
+					id=27;
+					side="EAST";
+					vehicle="RU_Soldier_GL";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item5
+				{
+					position[]={3976.8096,15.273588,2972.4077};
+					id=28;
+					side="EAST";
+					vehicle="RU_Soldier_Marksman";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item6
+				{
+					position[]={3978.8096,15.461395,2972.4077};
+					id=29;
+					side="EAST";
+					vehicle="RU_Soldier_MG";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item7
+				{
+					position[]={3980.8096,15.681888,2972.4077};
+					id=30;
+					side="EAST";
+					vehicle="RU_Soldier_AT";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item8
+				{
+					position[]={3982.8096,15.961906,2972.4077};
+					id=31;
+					side="EAST";
+					vehicle="RU_Soldier_AR";
+					skill=0.2;
+				};
+				class Item9
+				{
+					position[]={3984.8096,16.241882,2972.4077};
+					id=32;
+					side="EAST";
+					vehicle="RU_Soldier_LAT";
+					skill=0.2;
+				};
+				class Item10
+				{
+					position[]={3986.8096,16.521902,2972.4077};
+					id=33;
+					side="EAST";
+					vehicle="RU_Soldier_GL";
+					skill=0.2;
+				};
+				class Item11
+				{
+					position[]={3988.8096,16.777531,2972.4077};
+					id=34;
+					side="EAST";
+					vehicle="RU_Soldier";
+					skill=0.2;
+				};
+				class Item12
+				{
+					position[]={3956.7534,13.949771,2973.4966};
+					id=35;
+					side="EAST";
+					vehicle="UAZ_AGS30_RU";
+					skill=0.60000002;
+				};
+				class Item13
+				{
+					position[]={3955.3484,15.172684,2987.3967};
+					id=44;
+					side="EAST";
+					vehicle="UAZ_AGS30_RU";
+					skill=0.60000002;
+				};
+			};
+			class Waypoints
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3974.0386,15.691042,2981.5945};
+					type="GUARD";
+					combatMode="WHITE";
+					speed="LIMITED";
+					combat="AWARE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item11
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3575.4929,18.217045,3740.897};
+					azimut=-78.945801;
+					id=41;
+					side="EAST";
+					vehicle="2S6M_Tunguska";
+					leader=1;
+					skill=0.60000002;
+					fuel=0;
+					ammo=0;
+					text="Tun1";
+					synchronizations[]={14,10};
+				};
+			};
+		};
+		class Item12
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3343.5122,15.617447,4423.3779};
+					azimut=270;
+					id=42;
+					side="EAST";
+					vehicle="2S6M_Tunguska";
+					leader=1;
+					skill=0.60000002;
+					fuel=0;
+					text="Tun2";
+					init="this addeventhandler [""hit"", {_this select 0 setdamage 0}];";
+					synchronizations[]={14,10};
+				};
+			};
+		};
+		class Item13
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={4390.9663,27,3190.427};
+					id=45;
+					side="EAST";
+					vehicle="BMP3";
+					leader=1;
+					skill=0.60000002;
+				};
+			};
+			class Waypoints
+			{
+				items=5;
+				class Item0
+				{
+					position[]={4405.5625,27,3226.9822};
+					combatMode="RED";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item1
+				{
+					position[]={4367.3027,27.558704,3266.5076};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item2
+				{
+					position[]={4328.7285,29.251602,3295.0537};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item3
+				{
+					position[]={4275.7295,31.697039,3241.4116};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item4
+				{
+					position[]={4370.125,27,3165.1843};
+					type="CYCLE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item14
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=8;
+				class Item0
+				{
+					position[]={4354.8408,27,3236.4336};
+					id=46;
+					side="EAST";
+					vehicle="RU_Soldier_SL";
+					leader=1;
+					rank="LIEUTENANT";
+					skill=0.59999996;
+				};
+				class Item1
+				{
+					position[]={4351.8877,27,3230.0598};
+					id=47;
+					side="EAST";
+					vehicle="RU_Soldier_MG";
+					rank="SERGEANT";
+					skill=0.46666664;
+				};
+				class Item2
+				{
+					position[]={4357.8877,27,3230.0598};
+					id=48;
+					side="EAST";
+					vehicle="RU_Soldier_GL";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item3
+				{
+					position[]={4359.8877,27,3230.0598};
+					id=49;
+					side="EAST";
+					vehicle="RU_Soldier_Marksman";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item4
+				{
+					position[]={4361.8877,27,3230.0598};
+					id=50;
+					side="EAST";
+					vehicle="RU_Soldier_MG";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item5
+				{
+					position[]={4363.8877,27,3230.0598};
+					id=51;
+					side="EAST";
+					vehicle="RU_Soldier_AT";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item6
+				{
+					position[]={4365.8877,34.195744,3230.0598};
+					id=52;
+					side="EAST";
+					vehicle="RU_Soldier_AR";
+					skill=0.2;
+				};
+				class Item7
+				{
+					position[]={4371.8877,35.254299,3230.0598};
+					id=53;
+					side="EAST";
+					vehicle="RU_Soldier";
+					skill=0.2;
+				};
+			};
+			class Waypoints
+			{
+				items=5;
+				class Item0
+				{
+					position[]={4363.6631,27,3254.8691};
+					combat="STEALTH";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item1
+				{
+					position[]={4403.4375,27,3218.9783};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item2
+				{
+					position[]={4387.2026,27,3179.0984};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item3
+				{
+					position[]={4327.5044,27,3206.4587};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item4
+				{
+					position[]={4361.7158,27,3245.1313};
+					type="CYCLE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item15
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=8;
+				class Item0
+				{
+					position[]={4402.5767,32.252182,3291.9634};
+					id=54;
+					side="EAST";
+					vehicle="RU_Soldier_SL";
+					leader=1;
+					rank="LIEUTENANT";
+					skill=0.59999996;
+				};
+				class Item1
+				{
+					position[]={4399.6235,30.837385,3285.5896};
+					id=55;
+					side="EAST";
+					vehicle="RU_Soldier_MG";
+					rank="SERGEANT";
+					skill=0.46666664;
+				};
+				class Item2
+				{
+					position[]={4405.6235,31.706223,3285.5896};
+					id=56;
+					side="EAST";
+					vehicle="RU_Soldier_GL";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item3
+				{
+					position[]={4407.6235,32.046246,3285.5896};
+					id=57;
+					side="EAST";
+					vehicle="RU_Soldier_Marksman";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item4
+				{
+					position[]={4409.6235,32.386265,3285.5896};
+					id=58;
+					side="EAST";
+					vehicle="RU_Soldier_MG";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item5
+				{
+					position[]={4411.6235,32.709995,3285.5896};
+					id=59;
+					side="EAST";
+					vehicle="RU_Soldier_AT";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item6
+				{
+					position[]={4413.6235,33.030014,3285.5896};
+					id=60;
+					side="EAST";
+					vehicle="RU_Soldier_AR";
+					skill=0.2;
+				};
+				class Item7
+				{
+					position[]={4419.6235,34.094292,3285.5896};
+					id=61;
+					side="EAST";
+					vehicle="RU_Soldier";
+					skill=0.2;
+				};
+			};
+			class Waypoints
+			{
+				items=1;
+				class Item0
+				{
+					position[]={4417.1626,28.81546,3257.2178};
+					type="GUARD";
+					combat="STEALTH";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item16
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=8;
+				class Item0
+				{
+					position[]={4424.146,29.326046,3256.5942};
+					id=62;
+					side="EAST";
+					vehicle="RU_Soldier_SL";
+					leader=1;
+					rank="LIEUTENANT";
+					skill=0.59999996;
+				};
+				class Item1
+				{
+					position[]={4421.1929,27.935148,3250.2205};
+					id=63;
+					side="EAST";
+					vehicle="RU_Soldier_MG";
+					rank="SERGEANT";
+					skill=0.46666664;
+				};
+				class Item2
+				{
+					position[]={4427.1929,28.415148,3250.2205};
+					id=64;
+					side="EAST";
+					vehicle="RU_Soldier_GL";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item3
+				{
+					position[]={4429.1929,28.575132,3250.2205};
+					id=65;
+					side="EAST";
+					vehicle="RU_Soldier_Marksman";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item4
+				{
+					position[]={4431.1929,28.749277,3250.2205};
+					id=66;
+					side="EAST";
+					vehicle="RU_Soldier_MG";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item5
+				{
+					position[]={4433.1929,28.929291,3250.2205};
+					id=67;
+					side="EAST";
+					vehicle="RU_Soldier_AT";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item6
+				{
+					position[]={4435.1929,29.109276,3250.2205};
+					id=68;
+					side="EAST";
+					vehicle="RU_Soldier_AR";
+					skill=0.2;
+				};
+				class Item7
+				{
+					position[]={4441.1929,29.594051,3250.2205};
+					id=69;
+					side="EAST";
+					vehicle="RU_Soldier";
+					skill=0.2;
+				};
+			};
+			class Waypoints
+			{
+				items=4;
+				class Item0
+				{
+					position[]={4374.7964,27,3163.1858};
+					type="GUARD";
+					combat="STEALTH";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item1
+				{
+					position[]={4322.0835,27,3206.9067};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item2
+				{
+					position[]={4371.2656,27.562933,3266.2549};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item3
+				{
+					position[]={4409.6748,27,3219.5571};
+					type="CYCLE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item17
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={2959.8501,42.052055,4528.7778};
+					azimut=180;
+					id=70;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="ID1150";
+					init="House1 = position this nearestObject 1150";
+				};
+			};
+		};
+		class Item18
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={2936.6533,39.533352,4504.5859};
+					azimut=180;
+					id=71;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="ID596";
+					init="House2 = position this nearestObject 596";
+				};
+			};
+		};
+		class Item19
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={2946.2041,39.53323,4500.8149};
+					azimut=180;
+					id=72;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="ID595";
+					init="House3 = position this nearestObject 595";
+				};
+			};
+		};
+		class Item20
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={2940.0884,39.535572,4545.8154};
+					azimut=180;
+					id=73;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="ID1179";
+					init="House4 = position this nearestObject 1179";
+				};
+			};
+		};
+		class Item21
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3269.2188,30.4575,4328.958};
+					azimut=180;
+					id=74;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="ID1803";
+					init="House5 = position this nearestObject 1803";
+				};
+			};
+		};
+		class Item22
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3294.9043,15.817621,4439.8657};
+					azimut=180;
+					id=75;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="ID883";
+					init="House6 = position this nearestObject 883";
+				};
+			};
+		};
+		class Item23
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3358.9585,16.989584,4395.9443};
+					azimut=180;
+					id=76;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="ID1427";
+					init="House7 = position this nearestObject 1427";
+				};
+			};
+		};
+		class Item24
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3437.7056,19.541466,4425.9995};
+					azimut=180;
+					id=77;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="ID2475";
+					init="House8 = position this nearestObject 2475";
+				};
+			};
+		};
+		class Item25
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3465.8149,16.960001,4441.7227};
+					azimut=180;
+					id=78;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="ID2483";
+					init="House9 = position this nearestObject 2483";
+				};
+			};
+		};
+		class Item26
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3461.897,21.887564,4375.416};
+					azimut=180;
+					id=79;
+					side="LOGIC";
+					vehicle="Logic";
+					leader=1;
+					skill=0.60000002;
+					text="ID3955";
+					init="House10 = position this nearestObject 3955";
+				};
+			};
+		};
+		class Item27
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={2945.3862,39,4518.5044};
+					azimut=270;
+					id=80;
+					side="EAST";
+					vehicle="2S6M_Tunguska";
+					leader=1;
+					skill=0.60000002;
+					fuel=0;
+					text="Tun3";
+					init="this addeventhandler [""hit"", {_this select 0 setdamage 0}];";
+				};
+			};
+		};
+		class Item28
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3626.0852,25.239754,4319.9956};
+					azimut=270;
+					id=81;
+					side="EAST";
+					vehicle="BMP3";
+					leader=1;
+					skill=0.76393008;
+					text="BMP1";
+					init="this addeventhandler [""hit"", {_this select 0 setdamage 0}];";
+				};
+			};
+			class Waypoints
+			{
+				items=2;
+				class Item0
+				{
+					position[]={3148.0295,28.186991,4348.8433};
+					combatMode="RED";
+					speed="LIMITED";
+					combat="COMBAT";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item1
+				{
+					position[]={3600.5298,25.476261,4336.9517};
+					type="CYCLE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item29
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3319.5273,28.283136,4274.9136};
+					azimut=270;
+					id=82;
+					side="EAST";
+					vehicle="RU_Commander";
+					player="PLAY CDG";
+					leader=1;
+					rank="COLONEL";
+					skill=1;
+					text="Waldo";
+					init="this setIdentity ""Waldo""; (group this) setGroupId [""Russky""]; Russky = group this; Cap = this addAction [""Capture"",""scripts\capture.sqf"",[this],5,true]; InitWaldo = [this] execVM ""scripts\initWaldo.sqf""; this addEventHandler [""Killed"",{WaldoKiller = _this select 1}]";
+				};
+			};
+		};
+		class Item30
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=3;
+				class Item0
+				{
+					position[]={3967.3364,16.174814,2993.6389};
+					id=85;
+					side="EAST";
+					vehicle="RU_Soldier_AA";
+					leader=1;
+					rank="SERGEANT";
+					skill=0.46666664;
+				};
+				class Item1
+				{
+					position[]={3970.3364,15.921408,2988.6389};
+					id=86;
+					side="EAST";
+					vehicle="RU_Soldier_AA";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item2
+				{
+					position[]={3972.3364,16.091637,2988.6389};
+					id=87;
+					side="EAST";
+					vehicle="RU_Soldier_MG";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+			};
+			class Waypoints
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3975.7747,9.747941,2900.7571};
+					type="GUARD";
+					combatMode="WHITE";
+					speed="LIMITED";
+					combat="AWARE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item31
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=6;
+				class Item0
+				{
+					position[]={3980.0562,16.904572,2991.9902};
+					id=88;
+					side="EAST";
+					vehicle="RUS_Soldier_TL";
+					leader=1;
+					rank="LIEUTENANT";
+					skill=0.59999996;
+				};
+				class Item1
+				{
+					position[]={3983.0562,16.954683,2986.9902};
+					id=89;
+					side="EAST";
+					vehicle="RUS_Soldier_GL";
+					rank="SERGEANT";
+					skill=0.46666664;
+				};
+				class Item2
+				{
+					position[]={3985.0562,17.134668,2986.9902};
+					id=90;
+					side="EAST";
+					vehicle="RUS_Soldier_Marksman";
+					rank="SERGEANT";
+					skill=0.46666664;
+				};
+				class Item3
+				{
+					position[]={3987.0562,17.314678,2986.9902};
+					id=91;
+					side="EAST";
+					vehicle="RUS_Soldier3";
+					rank="SERGEANT";
+					skill=0.46666664;
+				};
+				class Item4
+				{
+					position[]={3989.0562,17.494663,2986.9902};
+					id=92;
+					side="EAST";
+					vehicle="RUS_Soldier1";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+				class Item5
+				{
+					position[]={3991.0562,17.716921,2986.9902};
+					id=93;
+					side="EAST";
+					vehicle="RUS_Soldier2";
+					rank="CORPORAL";
+					skill=0.33333331;
+				};
+			};
+			class Waypoints
+			{
+				items=1;
+				class Item0
+				{
+					position[]={4011.5686,21.232971,3032.1497};
+					type="GUARD";
+					combatMode="WHITE";
+					speed="LIMITED";
+					combat="AWARE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item32
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3175.8142,20.447563,4389.8594};
+					azimut=270;
+					id=97;
+					side="EAST";
+					vehicle="GAZ_Vodnik_HMG";
+					leader=1;
+					skill=0.76393008;
+					text="Vod1";
+					init="this addeventhandler [""hit"", {_this select 0 setdamage 0}];";
+				};
+			};
+			class Waypoints
+			{
+				items=2;
+				class Item0
+				{
+					position[]={3542.5247,21.535406,4381.4199};
+					combatMode="RED";
+					combat="COMBAT";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item1
+				{
+					position[]={3223.946,14.110726,4401.0474};
+					id=2;
+					type="CYCLE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item33
+		{
+			side="EAST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={3617.593,27.328588,4294.1147};
+					azimut=270;
+					id=98;
+					side="EAST";
+					vehicle="T90";
+					leader=1;
+					skill=0.76393008;
+					text="Tank1";
+					init="this addeventhandler [""hit"", {_this select 0 setdamage 0}];";
+				};
+			};
+			class Waypoints
+			{
+				items=4;
+				class Item0
+				{
+					position[]={3144.5913,29.32469,4313.543};
+					combatMode="RED";
+					combat="COMBAT";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item1
+				{
+					position[]={3165.5349,14.918961,4445.1069};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item2
+				{
+					position[]={3605.356,7.6814194,4421.6431};
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+				class Item3
+				{
+					position[]={3178.1016,29.827799,4295.1069};
+					type="CYCLE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item34
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={2411.3625,26.312447,7812.1802};
+					id=101;
+					side="WEST";
+					vehicle="M119";
+					leader=1;
+					skill=0.60000002;
+					text="Kan1";
+				};
+			};
+		};
+		class Item35
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={2508.5054,34.575661,7823.6128};
+					id=102;
+					side="WEST";
+					vehicle="M119";
+					leader=1;
+					skill=0.60000002;
+					text="Kan4";
+				};
+			};
+		};
+		class Item36
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={2365.6484,18.266556,7606.4087};
+					id=103;
+					side="WEST";
+					vehicle="M119";
+					leader=1;
+					skill=0.60000002;
+					text="Kan2";
+				};
+			};
+		};
+		class Item37
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={2497.0769,27.35375,7606.4087};
+					id=104;
+					side="WEST";
+					vehicle="M119";
+					leader=1;
+					skill=0.60000002;
+					text="Kan3";
+				};
+			};
+		};
+		class Item38
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1373.907,22.108601,970.43549};
+					azimut=177.692;
+					id=108;
+					side="WEST";
+					vehicle="USMC_Soldier_Officer";
+					player="PLAY CDG";
+					leader=1;
+					rank="COLONEL";
+					skill=1;
+					text="Foxtrot1_1";
+					init="this setIdentity ""Foxtrot1_1""; (group this) setGroupId [""Foxtrot""]; Foxtrot = group this; this disableAI ""MOVE""";
+					description="Foxtrot Officer";
+				};
+			};
+		};
+		class Item39
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1416.1508,0.6295374,935.3598};
+					id=113;
+					side="LOGIC";
+					vehicle="MartaManager";
+					leader=1;
+					lock="UNLOCKED";
+					skill=0.60000002;
+					init="setGroupIconsVisible [false, false];";
+				};
+			};
+		};
+		class Item40
+		{
+			side="LOGIC";
+			class Vehicles
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1416.2399,0.25590545,922.5235};
+					id=115;
+					side="LOGIC";
+					vehicle="FunctionsManager";
+					leader=1;
+					lock="UNLOCKED";
+					skill=0.60000002;
+				};
+			};
+		};
+		class Item41
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=6;
+				class Item0
+				{
+					position[]={1382.6859,15.885099,944.07257};
+					azimut=270;
+					id=119;
+					side="WEST";
+					vehicle="USMC_Soldier_SL";
+					player="PLAYER COMMANDER";
+					leader=1;
+					rank="LIEUTENANT";
+					skill=1;
+					text="Delta1_1";
+					init="this setIdentity ""Delta1_1""; (group this) setGroupId [""Delta""]; Delta = group this; this disableAI ""MOVE""; {_x setPosASL (getPosASL _x)} forEach units this;";
+					description="Delta 1 Squad Leader";
+				};
+				class Item1
+				{
+					position[]={1382.7074,15.885099,939.32922};
+					azimut=270;
+					id=122;
+					side="WEST";
+					vehicle="USMC_Soldier_LAT";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Delta1_3";
+					init="this setIdentity ""Delta1_3""; this disableAI ""MOVE""";
+					description="Delta 3 Anti-Tank";
+				};
+				class Item2
+				{
+					position[]={1382.6674,15.885099,954.70551};
+					azimut=270;
+					id=121;
+					side="WEST";
+					vehicle="USMC_Soldier_LAT";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Delta1_4";
+					init="this setIdentity ""Delta1_4""; this disableAI ""MOVE""";
+					description="Delta 4 Anti-Tank";
+				};
+				class Item3
+				{
+					position[]={1382.5552,15.885099,949.31152};
+					azimut=270;
+					id=120;
+					side="WEST";
+					vehicle="USMC_Soldier_AT";
+					player="PLAY CDG";
+					rank="SERGEANT";
+					skill=1;
+					text="Delta1_2";
+					init="this setIdentity ""Delta1_2""; this disableAI ""MOVE""";
+					description="Delta 2 Anti-Tank";
+				};
+				class Item4
+				{
+					position[]={1382.7037,15.885099,934.05548};
+					azimut=270;
+					id=123;
+					side="WEST";
+					vehicle="USMC_Soldier_Medic";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Delta1_5";
+					init="this setIdentity ""Delta1_5""; this disableAI ""MOVE""";
+					description="Delta 5 Corpsman";
+				};
+				class Item5
+				{
+					position[]={1382.8313,15.885099,959.77234};
+					azimut=270;
+					id=124;
+					side="WEST";
+					vehicle="USMC_SoldierS_Engineer";
+					player="PLAY CDG";
+					rank="CORPORAL";
+					skill=1;
+					text="Delta1_6";
+					init="this setIdentity ""Delta1_6""; this disableAI ""MOVE""";
+					description="Delta 6 Engineer";
+				};
+			};
+			class Waypoints
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1381.7069,15.885099,944.00726};
+					combatMode="RED";
+					formation="LINE";
+					speed="NORMAL";
+					combat="AWARE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+		class Item42
+		{
+			side="WEST";
+			class Vehicles
+			{
+				items=6;
+				class Item0
+				{
+					position[]={1379.2123,15.885099,949.47522};
+					azimut=270;
+					id=126;
+					side="WEST";
+					vehicle="FR_AR";
+					player="PLAY CDG";
+					rank="SERGEANT";
+					skill=1;
+					text="Charlie1_2";
+					init="this setIdentity ""Charlie1_2""; this disableAI ""MOVE""";
+					description="Charlie 2 Heavy Gunner";
+				};
+				class Item1
+				{
+					position[]={1379.3966,15.885099,939.32404};
+					azimut=270;
+					id=127;
+					side="WEST";
+					vehicle="FR_GL";
+					player="PLAY CDG";
+					rank="SERGEANT";
+					skill=1;
+					text="Charlie1_3";
+					init="this setIdentity ""Charlie1_3""; this disableAI ""MOVE""";
+					description="Charlie 3 Grenadier";
+				};
+				class Item2
+				{
+					position[]={1379.2614,15.885099,954.89948};
+					azimut=270;
+					id=128;
+					side="WEST";
+					vehicle="FR_Marksman";
+					player="PLAY CDG";
+					rank="SERGEANT";
+					skill=1;
+					text="Charlie1_4";
+					init="this setIdentity ""Charlie1_4""; this disableAI ""MOVE""";
+					description="Charlie 4 Marksman";
+				};
+				class Item3
+				{
+					position[]={1379.3289,15.885099,934.11353};
+					azimut=270;
+					id=129;
+					side="WEST";
+					vehicle="FR_R";
+					player="PLAY CDG";
+					rank="SERGEANT";
+					skill=1;
+					text="Charlie1_5";
+					init="this setIdentity ""Charlie1_5""; this disableAI ""MOVE""";
+					description="Charlie 5 Saboteur";
+				};
+				class Item4
+				{
+					position[]={1379.329,15.885099,959.84521};
+					azimut=270;
+					id=130;
+					side="WEST";
+					vehicle="FR_Corpsman";
+					player="PLAY CDG";
+					rank="SERGEANT";
+					skill=1;
+					text="Charlie1_6";
+					init="this setIdentity ""Charlie1_6""; this disableAI ""MOVE""";
+					description="Charlie 6 Corpsman";
+				};
+				class Item5
+				{
+					position[]={1379.3988,15.885099,944.09576};
+					azimut=270;
+					id=125;
+					side="WEST";
+					vehicle="FR_TL";
+					player="PLAY CDG";
+					leader=1;
+					rank="LIEUTENANT";
+					skill=1;
+					text="Charlie1_1";
+					init="this setIdentity ""Charlie1_1""; (group this) setGroupId [""Charlie""]; Charlie = group this; this disableAI ""MOVE""; {_x setPosASL (getPosASL _x)} forEach units this;";
+					description="Charlie 1 Team Leader";
+				};
+			};
+			class Waypoints
+			{
+				items=1;
+				class Item0
+				{
+					position[]={1378.8334,15.885099,944.03564};
+					combatMode="RED";
+					formation="LINE";
+					speed="NORMAL";
+					combat="AWARE";
+					class Effects
+					{
+					};
+					showWP="NEVER";
+				};
+			};
+		};
+	};
+	class Vehicles
+	{
+		items=35;
+		class Item0
+		{
+			position[]={1380.1161,15.885101,907.43463};
+			id=0;
+			side="EMPTY";
+			vehicle="UH1Y";
+			leader=1;
+			skill=0.60000002;
+			text="UH1A";
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item1
+		{
+			position[]={3223.946,14.110726,4401.0474};
+			azimut=230.35117;
+			id=2;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			skill=0.60000002;
+			text="Enemy_Respawn";
+		};
+		class Item2
+		{
+			position[]={1377.5531,15.885099,1070.6842};
+			azimut=270;
+			id=18;
+			side="EMPTY";
+			vehicle="AH1Z";
+			leader=1;
+			skill=0.60000002;
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item3
+		{
+			position[]={1377.4556,15.885099,1106.2424};
+			azimut=270;
+			id=19;
+			side="EMPTY";
+			vehicle="HMMWV_MK19";
+			leader=1;
+			skill=0.60000002;
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item4
+		{
+			position[]={1377.7736,15.885099,1095.1045};
+			azimut=270;
+			id=20;
+			side="EMPTY";
+			vehicle="HMMWV_TOW";
+			leader=1;
+			skill=0.60000002;
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item5
+		{
+			position[]={3186.5723,38.379932,3999.5459};
+			id=21;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			skill=0.60000002;
+			text="Radio2_Spawn";
+		};
+		class Item6
+		{
+			position[]={4403.7031,27.001171,3246.4138};
+			id=22;
+			side="EMPTY";
+			vehicle="RU_WarfareBAntiAirRadar";
+			skill=0.60000002;
+			text="Radio1";
+			init="radio = [this] execVM ""scripts\initradio.sqf""";
+		};
+		class Item7
+		{
+			position[]={3371.6328,25.917099,4285.1104};
+			special="NONE";
+			id=36;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			leader=1;
+			skill=0.2;
+			text="Kameny";
+		};
+		class Item8
+		{
+			position[]={3651.2424,19,3605.9021};
+			special="NONE";
+			id=37;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			leader=1;
+			skill=0.2;
+			text="Airfield";
+		};
+		class Item9
+		{
+			position[]={3426.5486,19.08073,3691.5894};
+			azimut=-208.02901;
+			id=38;
+			side="EMPTY";
+			vehicle="T90";
+			leader=1;
+			lock="LOCKED";
+			skill=0.60000002;
+			text="T901";
+		};
+		class Item10
+		{
+			position[]={3437.4656,19.08073,3696.751};
+			azimut=-208.02901;
+			id=39;
+			side="EMPTY";
+			vehicle="T90";
+			leader=1;
+			lock="LOCKED";
+			skill=0.60000002;
+			text="T902";
+		};
+		class Item11
+		{
+			position[]={1377.9652,22.108601,970.89264};
+			azimut=90;
+			id=40;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			leader=1;
+			skill=0.60000002;
+			fuel=0;
+			ammo=0;
+			text="AmmoCrate";
+			synchronizations[]={14,10};
+		};
+		class Item12
+		{
+			position[]={1377.5897,15.885099,1083.6989};
+			azimut=270;
+			id=43;
+			side="EMPTY";
+			vehicle="LAV25";
+			leader=1;
+			skill=0.60000002;
+			text="APC1";
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item13
+		{
+			position[]={3934.8499,26.727015,3372.4487};
+			azimut=0.87544602;
+			id=83;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			leader=1;
+			skill=0.60000002;
+			text="BuildBound1";
+		};
+		class Item14
+		{
+			position[]={3791.1709,52.955326,3879.7612};
+			azimut=0.87544602;
+			id=84;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			leader=1;
+			skill=0.60000002;
+			text="BuildBound2";
+		};
+		class Item15
+		{
+			position[]={1369.3776,15.885099,1091.7914};
+			id=94;
+			side="EMPTY";
+			vehicle="RHIB";
+			skill=0.60000002;
+			description="just to have some environment sea sounds";
+		};
+		class Item16
+		{
+			position[]={1367.678,15.885103,988.48083};
+			id=95;
+			side="EMPTY";
+			vehicle="RHIB";
+			skill=0.60000002;
+			description="just to have some environment sea sounds";
+		};
+		class Item17
+		{
+			position[]={1367.1222,15.885099,902.2583};
+			id=96;
+			side="EMPTY";
+			vehicle="RHIB";
+			skill=0.60000002;
+			description="just to have some environment sea sounds";
+		};
+		class Item18
+		{
+			position[]={2723.1143,0.1279307,7706.5244};
+			id=105;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			leader=1;
+			skill=0.60000002;
+			text="AriTarget";
+		};
+		class Item19
+		{
+			position[]={4011.1912,20.669317,3021.2424};
+			id=106;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			skill=0.60000002;
+			text="ARISPAWN";
+		};
+		class Item20
+		{
+			position[]={1380.1301,15.885099,927.19537};
+			id=107;
+			side="EMPTY";
+			vehicle="MH60S";
+			leader=1;
+			skill=0.60000002;
+			text="MH60";
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item21
+		{
+			position[]={1377.5669,15.885099,956.63605};
+			azimut=90;
+			id=109;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			leader=1;
+			skill=0.60000002;
+			fuel=0;
+			ammo=0;
+			text="Base";
+		};
+		class Item22
+		{
+			position[]={4344.5308,27,3222.533};
+			id=110;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			leader=1;
+			skill=0.59999996;
+			text="Strelka";
+		};
+		class Item23
+		{
+			position[]={2548.0842,32.542187,3834.6255};
+			azimut=60.804974;
+			id=111;
+			side="EMPTY";
+			vehicle="HeliHEmpty";
+			leader=1;
+			skill=0.59999996;
+			text="ReinfSpawn";
+		};
+		class Item24
+		{
+			position[]={1358.6581,15.885099,901.54785};
+			id=112;
+			side="EMPTY";
+			vehicle="AV8B2";
+			lock="UNLOCKED";
+			skill=0.60000002;
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item25
+		{
+			position[]={1372.1365,22.108601,970.84436};
+			azimut=90;
+			id=114;
+			side="EMPTY";
+			vehicle="Misc_Backpackheap_EP1";
+			skill=0.33333331;
+			text="Backpacks";
+			init="this addAction [""<t color='#FFFFFF'>Get Backpack</t>"",""bon_getbackpack\openmenu.sqf"",[],-99,false,true,"""",""_this distance _target<8""]; this addAction [""<t color='#FFFFFF'>Get Equipment Preset</t>"",""bon_loadoutpresets\bon_loadout_presets.sqf"",[],-99,false,true,"""",""_this distance _target<8""]; this allowdamage false; this enableSimulation false;";
+		};
+		class Item26
+		{
+			position[]={1392.8149,15.885017,924.78479};
+			id=118;
+			side="EMPTY";
+			vehicle="UH1Y";
+			leader=1;
+			skill=0.60000002;
+			text="UH1B";
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item27
+		{
+			position[]={1393.5934,0.094105467,956.61285};
+			id=131;
+			side="EMPTY";
+			vehicle="RHIB";
+			lock="UNLOCKED";
+			skill=1;
+			text="RHIB";
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item28
+		{
+			position[]={1386.2014,14.535503,968.29193};
+			azimut=90;
+			id=132;
+			side="EMPTY";
+			vehicle="WarfareBunkerSign";
+			skill=1;
+			init="this setPosASL [position this select 0, position this select 1, 15.3]; this setVectorUp [0,0,1]; this setObjectTexture [0, ""pics\RHIB2Turret.jpg""]; this addaction [""Move Units Into RHIB with Turrets"",""scripts\getin\groupGetIn2.sqf"",[],5,false,true,"""",""""];";
+		};
+		class Item29
+		{
+			position[]={1393.6877,0.37538141,969.67896};
+			id=133;
+			side="EMPTY";
+			vehicle="RHIB2Turret";
+			lock="UNLOCKED";
+			skill=1;
+			text="RHIB2";
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item30
+		{
+			position[]={1386.0952,14.5355,944.57031};
+			azimut=90;
+			id=134;
+			side="EMPTY";
+			vehicle="WarfareBunkerSign";
+			skill=1;
+			init="this setPosASL [position this select 0, position this select 1, 15.3]; this setVectorUp [0,0,1]; this setObjectTexture [0, ""pics\Zodiac.jpg""]; this addaction [""Move Units Into ZODIAC"",""scripts\getin\groupGetIn2.sqf"",[],5,false,true,"""",""""];";
+		};
+		class Item31
+		{
+			position[]={1386.1309,14.5355,955.54596};
+			azimut=90;
+			id=135;
+			side="EMPTY";
+			vehicle="WarfareBunkerSign";
+			skill=1;
+			init="this setPosASL [position this select 0, position this select 1, 15.3]; this setVectorUp [0,0,1]; this setObjectTexture [0, ""pics\RHIB.jpg""]; this addaction [""Move Units Into RHIB"",""scripts\getin\groupGetIn2.sqf"",[],5,false,true,"""",""""];";
+		};
+		class Item32
+		{
+			position[]={1386.0702,14.5355,933.57849};
+			azimut=90;
+			id=136;
+			side="EMPTY";
+			vehicle="WarfareBunkerSign";
+			skill=1;
+			init="this setPosASL [position this select 0, position this select 1, 15.3]; this setVectorUp [0,0,1]; this setObjectTexture [0, ""pics\PBX.jpg""]; this addaction [""Move Units Into PBX"",""scripts\getin\groupGetIn2.sqf"",[],5,false,true,"""",""""];";
+		};
+		class Item33
+		{
+			position[]={1392.4105,0.35197896,944.61975};
+			id=137;
+			side="EMPTY";
+			vehicle="Zodiac";
+			lock="UNLOCKED";
+			skill=1;
+			text="Zodiac";
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+		class Item34
+		{
+			position[]={1392.5132,0.29285675,933.75977};
+			id=138;
+			side="EMPTY";
+			vehicle="PBX";
+			lock="UNLOCKED";
+			skill=1;
+			text="PBX";
+			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+		};
+	};
+	class Markers
+	{
+		items=11;
+		class Item0
+		{
+			position[]={1382.6145,15.885099,965.41669};
+			name="respawn_west";
+			text="Respawn";
+			type="b_hq";
+		};
+		class Item1
+		{
+			position[]={3920.8357,15.042233,2979.7568};
+			name="ClearLZ";
+			text="Clear LZ";
+			type="mil_triangle";
+			colorName="ColorBlue";
+		};
+		class Item2
+		{
+			position[]={4369.4985,37.871799,3223.9387};
+			name="Clear_Strelka";
+			text="Clear Strelka, destroy Radar";
+			type="mil_triangle";
+			colorName="ColorBlue";
+		};
+		class Item3
+		{
+			position[]={3677.0564,19,3614.5259};
+			name="ClearAirfield";
+			text="Clear Airfield";
+			type="mil_triangle";
+			colorName="ColorBlue";
+		};
+		class Item4
+		{
+			position[]={3318.811,51.908901,3925.186};
+			name="DestroyRadar2";
+			text="Destroy Radar";
+			type="mil_triangle";
+			colorName="ColorBlue";
+		};
+		class Item5
+		{
+			position[]={3416.0442,16.993723,4441.6372};
+			name="ClearKameny";
+			text="Clear Kameny";
+			type="mil_triangle";
+			colorName="ColorBlue";
+		};
+		class Item6
+		{
+			position[]={1344.3024,15.885058,967.72583};
+			name="VehicleService";
+			text="Vehicle Service";
+			type="b_maint";
+			colorName="ColorBlue";
+			a=0.25;
+			b=0.25;
+		};
+		class Item7
+		{
+			position[]={-1081.6632,-99.703094,743.66241};
+			name="arti_target";
+			text="Fire Mission";
+			type="selector_selectedEnemy";
+			colorName="ColorRed";
+		};
+		class Item8
+		{
+			position[]={1344.4863,15.88506,967.45636};
+			name="VehicleService_1";
+			markerType="RECTANGLE";
+			type="b_maint";
+			colorName="ColorOrange";
+			a=5;
+			b=5;
+		};
+		class Item9
+		{
+			position[]={1382.6017,15.885099,965.40509};
+			name="respawn_west_1";
+			text="Respawn";
+			type="b_hq";
+		};
+		class Item10
+		{
+			position[]={1382.5713,15.885099,965.37274};
+			name="respawn_west_2";
+			text="Respawn";
+			type="b_hq";
+		};
+	};
+	class Sensors
+	{
+		items=23;
+		class Item0
+		{
+			position[]={1366.8873,15.885103,1011.2068};
+			a=28;
+			b=128;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="Reloading_boxes";
+			expCond="typeOf (vehicle player) == ""UH1Y"" && vehicle player in thislist && not supportreload_lock";
+			expActiv="sprtreload = [vehicle player] execVM ""scripts\reload_support.sqf""";
+			class Effects
+			{
+			};
+		};
+		class Item1
+		{
+			position[]={2600.7952,0.3625111,2576.4492};
+			a=2500;
+			b=2500;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="AllUnits";
+			expActiv="Bodydelete = [50] execVM ""scripts\hideCorpses.sqf"";";
+			class Effects
+			{
+			};
+		};
+		class Item2
+		{
+			position[]={173.18837,0.052454397,162.83472};
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="CoinTrigger";
+			class Effects
+			{
+			};
+		};
+		class Item3
+		{
+			position[]={4379.085,26.972321,3159.4463};
+			a=230;
+			b=230;
+			angle=-28.764601;
+			activationBy="EAST";
+			interruptable=1;
+			age="UNKNOWN";
+			name="Strelkalist";
+			expCond="(((count thislist)<5 && Radio1Down) || Cleared_Strelka) && (not isNull obj2)";
+			expActiv="tsk = [""Strelka""] execVM ""Briefing_live.sqf""; Cleared_Strelka=true; tskhnt = [objNull, ObjNull, obj2, ""SUCCEEDED""] execVM ""CA\Modules\MP\data\scriptCommands\taskHint.sqf""; obj2 setTaskState ""SUCCEEDED""; ""Clear_Strelka"" setMarkerColor ""ColorGreenAlpha""; Objective=Airfield;";
+			class Effects
+			{
+			};
+		};
+		class Item4
+		{
+			position[]={3983.9873,18.222305,3009.6611};
+			a=200;
+			b=200;
+			angle=-28.764601;
+			activationBy="EAST";
+			activationType="NOT PRESENT";
+			interruptable=1;
+			age="UNKNOWN";
+			name="LZlist";
+			expCond="(this || Cleared_LZ) && (not isNull obj1)";
+			expActiv="Cleared_LZ=true; tskhnt = [objNull, ObjNull, obj1, ""SUCCEEDED""] execVM ""CA\Modules\MP\data\scriptCommands\taskHint.sqf""; obj1 setTaskState ""SUCCEEDED""; ""ClearLZ"" setMarkerColor ""ColorGreenAlpha""";
+			class Effects
+			{
+			};
+		};
+		class Item5
+		{
+			position[]={3596.9219,18.210724,3696.6826};
+			a=1230;
+			b=1230;
+			interruptable=1;
+			age="UNKNOWN";
+			expCond="reinforcm_units > 25";
+			expActiv="reinforcm_units=0; respawn = [Enemy_Respawn,""CurrentTarget""] execVM ""scripts\enemy_reinforcement.sqf""";
+			class Effects
+			{
+			};
+		};
+		class Item6
+		{
+			position[]={3749.8713,19,3592.896};
+			a=225;
+			b=600;
+			angle=-89.229599;
+			activationBy="EAST";
+			timeoutMin=10;
+			timeoutMid=10;
+			timeoutMax=10;
+			interruptable=1;
+			age="UNKNOWN";
+			expCond="(((count thislist)<8 && Cleared_Strelka && EnemiesSpawned) || Cleared_Airfield) && (not isNull obj3)";
+			expActiv="tsk = [""Airfield""] execVM ""Briefing_live.sqf""; Cleared_Airfield=true; {_x lock false}foreach [T901,T902]; ""ClearAirfield"" setMarkerColor ""ColorGreenAlpha""; EnemiesSpawned=false; {_x removeAllEventHandlers ""Hit""}foreach [Tun2,Tun3,BMP1,Vod1,Tank1]; tskhnt = [objNull, ObjNull, obj3, ""SUCCEEDED""] execVM ""CA\Modules\MP\data\scriptCommands\taskHint.sqf""; Objective=Kameny;";
+			class Effects
+			{
+			};
+		};
+		class Item7
+		{
+			position[]={3357.9763,19.656645,4338.5356};
+			a=225;
+			b=600;
+			angle=-89.229599;
+			activationBy="EAST";
+			timeoutMin=10;
+			timeoutMid=10;
+			timeoutMax=10;
+			interruptable=1;
+			age="UNKNOWN";
+			expCond="(((count thislist)<10 && Cleared_Airfield && EnemiesSpawned) || Cleared_Kameny) && (not isNull obj5)";
+			expActiv="tsk = [""Kameny""] execVM ""Briefing_live.sqf""; Cleared_Kameny=true; hint ""Kameny is cleared of enemy. Waldo must be in one of these houses. Bring him to the LHD. Alive!""; ""ClearKameny"" setMarkerColor ""ColorGreenAlpha""; EnemiesSpawned=false; tskhnt = [objNull, ObjNull, obj5, ""SUCCEEDED""] execVM ""CA\Modules\MP\data\scriptCommands\taskHint.sqf"";";
+			class Effects
+			{
+			};
+		};
+		class Item8
+		{
+			position[]={1344.2852,15.885059,967.70215};
+			a=6;
+			b=6;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="Rearmlist";
+			expActiv="{[_x] execVM ""scripts\rearm.sqf""} foreach thislist";
+			class Effects
+			{
+			};
+		};
+		class Item9
+		{
+			position[]={1368.7836,15.885099,933.09418};
+			rectangular=1;
+			activationBy="WEST";
+			timeoutMin=29;
+			timeoutMid=29;
+			timeoutMax=29;
+			interruptable=1;
+			age="UNKNOWN";
+			expActiv="cutRsc [""IntroDialog"",""PLAIN"",4]";
+			class Effects
+			{
+			};
+		};
+		class Item10
+		{
+			position[]={1367.6027,15.885103,1011.2086};
+			a=28;
+			b=128;
+			rectangular=1;
+			activationBy="ANY";
+			timeoutMin=5;
+			timeoutMid=5;
+			timeoutMax=5;
+			interruptable=1;
+			age="UNKNOWN";
+			name="End";
+			expCond="not alive Waldo || (Waldo in thislist && (getPos Waldo select 2)<2 && (vehicle Waldo == Waldo)) ";
+			expActiv="ending = [Waldo] execVM ""scripts\end.sqf""";
+			class Effects
+			{
+				track="Track21_Rise_Of_The_Fallen";
+			};
+		};
+		class Item11
+		{
+			position[]={1370.3101,15.885099,932.79327};
+			rectangular=1;
+			activationBy="WEST";
+			interruptable=1;
+			age="UNKNOWN";
+			expActiv="100 fadeMusic 0";
+			class Effects
+			{
+				soundEnv="Sea";
+				track="Ambient08_Reforger";
+			};
+		};
+		class Item12
+		{
+			position[]={2605.2795,0.69178706,1258.5077};
+			a=1500;
+			b=2800;
+			angle=-269.97101;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			text="ACM Blacklist";
+			name="ACMBlacklist";
+			class Effects
+			{
+			};
+		};
+		class Item13
+		{
+			position[]={1370.3353,15.885099,933.05725};
+			rectangular=1;
+			activationBy="WEST";
+			timeoutMin=55;
+			timeoutMid=55;
+			timeoutMax=55;
+			interruptable=1;
+			age="UNKNOWN";
+			expActiv="TitleCut [""by Bon_Inf*"", ""PLAIN DOWN""]; titleFadeOut 5; ";
+			class Effects
+			{
+			};
+		};
+		class Item14
+		{
+			position[]={1366.2697,15.885103,1009.1503};
+			a=28;
+			b=128;
+			rectangular=1;
+			activationBy="WEST";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="jsrs_sea";
+			expCond="player in thislist";
+			expActiv="jsrs_sea attachTo [player, [-0.1,0.1,0.15],""Pelvis""];";
+			class Effects
+			{
+				soundDet="Wind1_EP1";
+			};
+		};
+		class Item15
+		{
+			position[]={1369.3308,24.758604,1008.8409};
+			a=38;
+			b=128;
+			rectangular=1;
+			activationBy="WEST";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="jsrs_sea_1";
+			expCond="player in thislist";
+			class Effects
+			{
+				soundDet="SeagullSfx";
+			};
+		};
+		class Item16
+		{
+			position[]={1366.5739,0.21780139,882.37433};
+			a=4;
+			b=22;
+			angle=89.991699;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="safety_fence_1_1";
+			expCond="(({ (((getPosASL _x) select 2) < 7) && (_x isKindOf ""Man"") && (alive _x) } count thisList) > 0)";
+			expActiv="_null = [thisList] spawn { private [""_list"",""_men"",""_respawn""]; _list = +(_this select 0); _men = []; { if ((alive _x) && (_x isKindOf ""Man"") && (((getPosASL _x) select 2) < 7)) then { _men set [count _men, _x]; }; } forEach _list; { _x allowDamage false; } forEach _men; sleep 6;        _respawn = getMarkerPos ""respawn_west_1""; { if (alive _x) then { _x setPosASL [(_respawn select 0), (_respawn select 1), 16]; _x setDir -90; _x allowDamage true; }; } forEach _men; };";
+			class Effects
+			{
+			};
+		};
+		class Item17
+		{
+			position[]={1343.3499,0.33897182,1011.1754};
+			a=4;
+			b=130;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="safety_fence_1_1_1";
+			expCond="(({ (((getPosASL _x) select 2) < 7) && (_x isKindOf ""Man"") && (alive _x) } count thisList) > 0)";
+			expActiv="_null = [thisList] spawn { private [""_list"",""_men"",""_respawn""]; _list = +(_this select 0); _men = []; { if ((alive _x) && (_x isKindOf ""Man"") && (((getPosASL _x) select 2) < 7)) then { _men set [count _men, _x]; }; } forEach _list; { _x allowDamage false; } forEach _men; sleep 6;        _respawn = getMarkerPos ""respawn_west_1""; { if (alive _x) then { _x setPosASL [(_respawn select 0), (_respawn select 1), 16]; _x setDir -90; _x allowDamage true; }; } forEach _men; };";
+			expDesactiv="hint ""You have just encountered man overboard preventative. Please be careful of where you walk.""";
+			class Effects
+			{
+			};
+		};
+		class Item18
+		{
+			position[]={1389.4023,0.46632487,1011.4604};
+			a=4;
+			b=130;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="safety_fence_1_1_1_1";
+			expCond="(({ (((getPosASL _x) select 2) < 7) && (_x isKindOf ""Man"") && (alive _x) } count thisList) > 0)";
+			expActiv="_null = [thisList] spawn { private [""_list"",""_men"",""_respawn""]; _list = +(_this select 0); _men = []; { if ((alive _x) && (_x isKindOf ""Man"") && (((getPosASL _x) select 2) < 7)) then { _men set [count _men, _x]; }; } forEach _list; { _x allowDamage false; } forEach _men; sleep 6;        _respawn = getMarkerPos ""respawn_west_1""; { if (alive _x) then { _x setPosASL [(_respawn select 0), (_respawn select 1), 16]; _x setDir -90; _x allowDamage true; }; } forEach _men; };";
+			class Effects
+			{
+			};
+		};
+		class Item19
+		{
+			position[]={1367.9132,0.35123083,1140.4803};
+			a=4;
+			b=20.5;
+			angle=89.991699;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="safety_fence_1_1_2";
+			expCond="(({ (((getPosASL _x) select 2) < 7) && (_x isKindOf ""Man"") && (alive _x) } count thisList) > 0)";
+			expActiv="_null = [thisList] spawn { private [""_list"",""_men"",""_respawn""]; _list = +(_this select 0); _men = []; { if ((alive _x) && (_x isKindOf ""Man"") && (((getPosASL _x) select 2) < 7)) then { _men set [count _men, _x]; }; } forEach _list; { _x allowDamage false; } forEach _men; sleep 6;        _respawn = getMarkerPos ""respawn_west_1""; { if (alive _x) then { _x setPosASL [(_respawn select 0), (_respawn select 1), 16]; _x setDir -90; _x allowDamage true; }; } forEach _men; };";
+			class Effects
+			{
+			};
+		};
+		class Item20
+		{
+			position[]={1346.3917,0.31661919,1123.4149};
+			a=4;
+			b=18;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="safety_fence_1_1_1_2";
+			expCond="(({ (((getPosASL _x) select 2) < 7) && (_x isKindOf ""Man"") && (alive _x) } count thisList) > 0)";
+			expActiv="_null = [thisList] spawn { private [""_list"",""_men"",""_respawn""]; _list = +(_this select 0); _men = []; { if ((alive _x) && (_x isKindOf ""Man"") && (((getPosASL _x) select 2) < 7)) then { _men set [count _men, _x]; }; } forEach _list; { _x allowDamage false; } forEach _men; sleep 6;        _respawn = getMarkerPos ""respawn_west_1""; { if (alive _x) then { _x setPosASL [(_respawn select 0), (_respawn select 1), 16]; _x setDir -90; _x allowDamage true; }; } forEach _men; };";
+			class Effects
+			{
+			};
+		};
+		class Item21
+		{
+			position[]={1389.4966,0.069071621,1123.4639};
+			a=4;
+			b=18;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="safety_fence_1_1_1_1_1";
+			expCond="(({ (((getPosASL _x) select 2) < 7) && (_x isKindOf ""Man"") && (alive _x) } count thisList) > 0)";
+			expActiv="_null = [thisList] spawn { private [""_list"",""_men"",""_respawn""]; _list = +(_this select 0); _men = []; { if ((alive _x) && (_x isKindOf ""Man"") && (((getPosASL _x) select 2) < 7)) then { _men set [count _men, _x]; }; } forEach _list; { _x allowDamage false; } forEach _men; sleep 6;        _respawn = getMarkerPos ""respawn_west_1""; { if (alive _x) then { _x setPosASL [(_respawn select 0), (_respawn select 1), 16]; _x setDir -90; _x allowDamage true; }; } forEach _men; };";
+			class Effects
+			{
+			};
+		};
+		class Item22
+		{
+			position[]={4208.4634,28.912012,3052.8955};
+			a=500;
+			b=500;
+			activationBy="EAST";
+			timeoutMin=20;
+			timeoutMid=20;
+			timeoutMax=20;
+			interruptable=1;
+			age="UNKNOWN";
+			expActiv="{ if (alive _x && side _x == east) then { _x setDamage 1; };  } forEach (thisList + [Radio1]);";
+			class Effects
+			{
+			};
+		};
+	};
+};
+class Intro
+{
+	addOns[]=
+	{
+		"utes"
+	};
+	addOnsAuto[]=
+	{
+		"utes"
+	};
+	randomSeed=5483398;
+	class Intel
+	{
+		startWeather=0.40000001;
+		forecastWeather=0.25;
+		year=2008;
+		month=10;
+		day=11;
+		hour=14;
+		minute=20;
+	};
+};
+class OutroWin
+{
+	addOns[]=
+	{
+		"utes"
+	};
+	addOnsAuto[]=
+	{
+		"utes"
+	};
+	randomSeed=12025287;
+	class Intel
+	{
+		startWeather=0.40000001;
+		forecastWeather=0.25;
+		year=2008;
+		month=10;
+		day=11;
+		hour=14;
+		minute=20;
+	};
+};
+class OutroLoose
+{
+	addOns[]=
+	{
+		"utes"
+	};
+	addOnsAuto[]=
+	{
+		"utes"
+	};
+	randomSeed=9511968;
+	class Intel
+	{
+		startWeather=0.40000001;
+		forecastWeather=0.25;
+		year=2008;
+		month=10;
+		day=11;
+		hour=14;
+		minute=20;
+	};
+};

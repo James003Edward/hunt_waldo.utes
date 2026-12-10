@@ -1,0 +1,36 @@
+v1.4 (final, no more updates for this mission)
+- fixed a small vehicle service issue
+- now all special weapons in ammocrate at respawn point for JIP players
+- fixed task updating for JIP players
+- increased enemy reinforcements
+- removed commander, squad leaders can request artillery instead.
+- refactored code for a very small performance improvement
+
+v1.31
+- removed all modules that have to be synchronized with units (incompatible to respawning) except High Command
+- added by-hand-implemention of respawnpoint build
+- integrated the medics into the squads
+- task-fix after respawn
+- added Spawn dialogue
+
+v1.2:
+- enabled AI because of need of synchronization with modules from the beginning of mission
+- supportbox loaded with the UH1
+- crashed UH1 before the box was dropped
+- UH1 respawns
+- box lost, no chance to get a new one.
+
+v1.1:
+- fixed this "spawn-in-water" issue (hope so)
+- fixed this "vehicle-resupplies-only-after-second-attempt" issue
+- disabled AI
+- removed enemy air patrol from ACM
+- added Blackhawk helicopter (+ Pilot).
+	Only the BH can lift vehicles.
+	Only the UH1 can load and drop boxes for Spawnpoint build.
+- artillery delay now increased to 25 minutes
+
+v1.0:
+- fixed vehicle service
+- fixed heli lifting after JIP
+- fixed bug with the heli lift-off

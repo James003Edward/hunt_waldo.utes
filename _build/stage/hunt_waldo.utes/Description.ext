@@ -1,0 +1,498 @@
+#include "dialog\Common.hpp"
+#include "dialog\Artillery.hpp"
+#include "dialog\Intro.hpp"
+#include "dialog\Spawn.hpp"
+#include "bon_loadoutpresets\dialog\LoadoutPreset.hpp"
+#include "bon_getbackpack\dialog\getbackpack.hpp"
+#include "bon_recruit_units\dialog\recruitment.hpp"
+
+class Header
+{
+	gameType=Coop;
+	minPlayers=1;
+	maxPlayers=14;
+};
+
+onLoadMission =" Hunt Waldo by Bon_Inf* ";
+onLoadIntroTime = false;
+onLoadMissionTime = false;
+disabledAI=0;
+
+respawn=3;
+respawnDelay=15;
+respawnDialog=true;
+
+MinScore=0;
+AvgScore=7500;
+MaxScore=15000;
+
+showCompass=1;
+showMap=1;
+showWatch=1;
+ShowGPS=1;
+showNotePad=1;
+briefing=1;
+debriefing=1;
+aiKills=1;
+
+enableTeamSwitch = 1;
+enableItemsDropping = 0;
+
+titleParam1="Time Of Day";
+valuesParam1[]={6,9,12,15,18,21,24,3};
+defvalueParam1=9;
+textsParam1[]={"06:00","09:00","12:00","15:00","18:00","21:00","24:00","03:00"};
+
+class CfgMusic
+{
+	// List of tracks (.ogg files without the .ogg extension)
+	tracks[] = {Win, Lose};
+
+	class Win
+	{
+		name = "Win"; // Name for mission editor
+		sound[] = {\music\realitymod.com-mec_win.ogg, db - 0, 1.0};
+		titles[] = {0, ""};
+	};
+	class Lose
+	{
+		name = "Lose"; // Name for mission editor
+		sound[] = {\music\realitymod.com-mec_lose.ogg, db - 0, 1.0};
+		titles[] = {0, ""};
+	};
+};
+class CfgIdentities
+{
+	class Waldo
+	{
+		name="Waldo";
+		face="Face59";
+		glasses="None";
+		speaker="Male03RU";
+		pitch=0.97;
+	};
+	class Alpha1_1
+	{
+		name="Phillipes (Alpha 1-1)";
+		face="face05";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Alpha1_2
+	{
+		name="Sanchez (Alpha 1-2)";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male03EN";
+		pitch=0.97;
+	};
+	class Alpha1_3
+	{
+		name="Clark (Alpha 1-3)";
+		face="face02";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Alpha1_4
+	{
+		name="Ramirez (Alpha 1-4)";
+		face="face03";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Alpha1_5
+	{
+		name="Lewis (Alpha 1-5)";
+		face="face04";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Alpha1_6
+	{
+		name="Robinson (Alpha 1-6)";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Bravo1_1
+	{
+		name="Helmick (Bravo 1-1)";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.95;
+	};
+	class Bravo1_2
+	{
+		name="Walker (Bravo 1-2)";
+		face="face02";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.95;
+	};
+	class Bravo1_3
+	{
+		name="Young (Bravo 1-3)";
+		face="face03";
+		glasses="Delta_Glasses";
+		speaker="Male03EN";
+		pitch=0.95;
+	};
+	class Bravo1_4
+	{
+		name="Allen (Bravo 1-4)";
+		face="face04";
+		glasses="Delta_Glasses";
+		speaker="Male01_BAF";
+		pitch=0.95;
+	};
+	class Bravo1_5
+	{
+		name="Wright (Bravo 1-5)";
+		face="face05";
+		glasses="Delta_Glasses";
+		speaker="Male02_BAF";
+		pitch=0.95;
+	};
+	class Bravo1_6
+	{
+		name="Scott (Bravo 1-6)";
+		face="face06";
+		glasses="Delta_Glasses";
+		speaker="Male03_BAF";
+		pitch=0.95;
+	};
+	class Charlie1_1
+	{
+		name="King (Charlie 1-1)";
+		face="face05_baf";
+		glasses="Tactical";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Charlie1_2
+	{
+		name="Hill (Charlie 1-2)";
+		face="face01_baf";
+		glasses="Tactical";
+		speaker="Male03EN";
+		pitch=0.97;
+	};
+	class Charlie1_3
+	{
+		name="Harrington (Charlie 1-3)";
+		face="face02_baf";
+		glasses="Tactical";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Charlie1_4
+	{
+		name="Sutherland (Charlie 1-4)";
+		face="face03_baf";
+		glasses="Tactical";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Charlie1_5
+	{
+		name="Bennett (Charlie 1-5)";
+		face="face04_baf";
+		glasses="Tactical";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Charlie1_6
+	{
+		name="Carter (Charlie 1-6)";
+		face="face06_baf";
+		glasses="Tactical";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Delta1_1
+	{
+		name="Mcknight (Delta 1-1)";
+		face="face05";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Delta1_2
+	{
+		name="Baker (Delta 1-2)";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male03EN";
+		pitch=0.97;
+	};
+	class Delta1_3
+	{
+		name="Hall (Delta 1-3)";
+		face="face02";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Delta1_4
+	{
+		name="Rivera (Delta 1-4)";
+		face="face03";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Delta1_5
+	{
+		name="Campbell (Delta 1-5)";
+		face="face04";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Delta1_6
+	{
+		name="Mitchell (Delta 1-6)";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Foxtrot1_1
+	{
+		name="Walker (Foxtrot 1-1)";
+		face="face05";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Foxtrot1_2
+	{
+		name="Mason (Foxtrot 1-2)";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male03EN";
+		pitch=0.97;
+	};
+	class Foxtrot1_3
+	{
+		name="Hayes (Foxtrot 1-3)";
+		face="face02";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Foxtrot1_4
+	{
+		name="Callahan (Foxtrot 1-4)";
+		face="face03";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Foxtrot1_5
+	{
+		name="Mercer (Foxtrot 1-5)";
+		face="face04";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Foxtrot1_6
+	{
+		name="Dalton (Foxtrot 1-6)";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Mercer
+	{
+		name="Mercer";
+		face="face04";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Dalton
+	{
+		name="Dalton";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Louis
+	{
+		name="Louis";
+		face="face02";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Maclemar
+	{
+		name="Maclemar";
+		face="default";
+		glasses="Tactical";
+		speaker="Female01EN_EP1";
+		pitch=0.95;
+	};
+	class Smith
+	{
+		name="Smith";
+		face="face08";
+		glasses="Delta_Glasses";
+		speaker="Male04_BAF";
+		pitch=0.95;
+	};
+	class Harrington
+	{
+		name="Harrington";
+		face="face07_baf";
+		glasses="Tactical";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Sutherland
+	{
+		name="Sutherland";
+		face="face09_baf";
+		glasses="Tactical";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Bennett
+	{
+		name="Bennett";
+		face="face08_baf";
+		glasses="Tactical";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Carter
+	{
+		name="Carter";
+		face="face08_baf";
+		glasses="Tactical";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Mcknight
+	{
+		name="Mcknight";
+		face="face05";
+		glasses="Tactical";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Campbell
+	{
+		name="Campbell";
+		face="face04";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Mitchell
+	{
+		name="Mitchell";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Grady
+	{
+		name="Grady";
+		face="face04";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class McKenna
+	{
+		name="McKenna";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Archer
+	{
+		name="Archer";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Walker
+	{
+		name="Walker";
+		face="face05";
+		glasses="Tactical";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Mason
+	{
+		name="Mason";
+		face="face01";
+		glasses="Delta_Glasses";
+		speaker="Male03EN";
+		pitch=0.97;
+	};
+	class Hayes
+	{
+		name="Hayes";
+		face="face02";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Callahan
+	{
+		name="Callahan";
+		face="face03";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Drake
+	{
+		name="Drake";
+		face="default";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+	class Pierce
+	{
+		name="Pierce";
+		face="default";
+		glasses="Delta_Glasses";
+		speaker="Male03EN";
+		pitch=0.97;
+	};
+	class Graves
+	{
+		name="Graves";
+		face="default";
+		glasses="Delta_Glasses";
+		speaker="Male04EN";
+		pitch=0.97;
+	};
+	class Herrera
+	{
+		name="Herrera";
+		face="default";
+		glasses="Delta_Glasses";
+		speaker="Male05EN";
+		pitch=0.97;
+	};
+};
