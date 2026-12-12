@@ -28,7 +28,7 @@ if (!isNil "Ammo") then {
 
 RespTent = createVehicle ["USMC_WarfareBFieldhHospital", _spawnPos, [], 0, "CAN_COLLIDE"];
 RespTent setDir _dir;
-RespTent setVehicleInit "this allowDamage false; this setVectorUp [0,0,1]; this addAction ['Recruit Units','bon_recruit_units\open_dialog.sqf',[],3,false,true,'',''];";
+RespTent setVehicleInit "this allowDamage false; this setVectorUp [0,0,1];";
 processInitCommands;
 RespTent allowDamage false;
 RespTent setVectorUp [0,0,1];
@@ -54,6 +54,16 @@ Ammo addAction ["Save Loadout","bon_loadoutpresets\cly_saveloadout.sqf"];
 Ammo addAction [
     "Get Equipment Preset",
     "bon_loadoutpresets\bon_loadout_presets.sqf",
+    [],
+    3,
+    false,
+    true,
+    "",
+    ""
+];
+Ammo addAction [
+    "Recruit Units",
+    "bon_recruit_units\open_dialog.sqf",
     [],
     3,
     false,

@@ -1,1 +1,0 @@
-if barbuy then {barac1 = barrac addAction ["Buy Infantry - 1500 $", "lk\upc\barrack.sqf"]};

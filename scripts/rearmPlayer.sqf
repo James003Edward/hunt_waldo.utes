@@ -48,8 +48,8 @@ _newEhId = (vehicle player) addEventHandler ["Fired", {
      */
 }];
 (vehicle player) setVariable ["rearmPlayer_firedEhId", _newEhId];
-//hint parseText format['<t size=''1.25'' color=''#00FFFF''>FIRED EH IS ON!</t>'];
-hintSilent "FIRED EH IS\nOn";
+player sideChat "Player Ammo Eventhandler Installed";
+hint parseText format['<t size=''1.25'' color=''#00FFFF''>Player Ammo Eventhandler ON!</t>'];
 
 //player addEventHandler ["Fired",{(_this select 0); player setAmmo [currentWeapon player, 999]; }];
 

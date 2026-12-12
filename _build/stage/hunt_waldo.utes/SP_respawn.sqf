@@ -163,7 +163,7 @@ if ("SPR_start" in _this) then {
 	_lead = false;
 	if ((leader (group _unit)) == _unit) then {_lead = true};
 	
-	_unit setVariable ["DMZ_SPR_respawn", [_load,_mark,_lead,_player,_side,_grp,(_lives - 1),_unLim,_switch,_startPos,_group,_wp,_init,_timer,_delete,_alwLead], true];
+	_unit setVariable ["DMZ_SPR_respawn", [_load,_mark,_lead,_player,_side,_grp,(_lives - 1),_unLim,_switch,_startPos,_group,_wp,_init,_timer,_delete,_alwLead,_onShip], true];
 	_unit addEventHandler ["killed", {_null = _this execVM "SP_respawn.sqf";}];
 } else {
 	_dead = _this select 0;
@@ -226,8 +226,10 @@ if ("SPR_start" in _this) then {
 	_timer = _ret select 13;
 	_delete = _ret select 14;
 	_alwLead = _ret select 15;
+	_onShip = false;
+	if ((count _ret) > 16) then {_onShip = _ret select 16};
 	
-	//variable to set on respawn   [_load,_mark,_lead,_player,_side,_grp,_lives,_unLim,_switch,_startPos,_group,_wp,_init,_timer,_delete,_alwLead]
+	//variable to set on respawn   [_load,_mark,_lead,_player,_side,_grp,_lives,_unLim,_switch,_startPos,_group,_wp,_init,_timer,_delete,_alwLead,_onShip]
 	
 	// show timer.
 	_showTimer = {
@@ -530,7 +532,7 @@ if ("SPR_start" in _this) then {
 		_lead = true;
 	};
 
-	if (player == vehicle player) then {_form = "CAN_COLLIDE"} else {_form = "CARGO"};
+	if (player != vehicle player) then {_form = "CAN_COLLIDE"} else {_form = "CARGO"};
 	_unit = _grp createUnit [_type, _spawn, [], 0, _form];
 	_onCarrierRespawn = true;
 	if (!isNil "CarrierRespawn") then {_onCarrierRespawn = CarrierRespawn;};
@@ -538,6 +540,8 @@ if ("SPR_start" in _this) then {
 		_unit setPosASL [(getPosASL _unit) select 0, (getPosASL _unit) select 1, ((getPosASL _unit) select 2) + 14.9];
 		_unit disableAi "MOVE";
 	} else {
+		_spwnPos = [getMarkerPos (format ["respawn_%1",playerSide]), 40, 180] call BIS_fnc_relPos;
+		_unit setPos _spwnPos;
 		_unit enableAI "MOVE";
 	};
 	if (isNull _unit) then {
@@ -609,7 +613,7 @@ if ("SPR_start" in _this) then {
 	
 	if (_unLim) then {_lives = 1} else {_lives = _lives - 1};
 	if (_lives != 0) then {
-		_unit setVariable ["DMZ_SPR_respawn", [_load,_mark,_lead,_player,_side,_grp,_lives,_unLim,_switch,_startPos,_group,_wp,_init,_timer,_delete,_alwLead], true];
+		_unit setVariable ["DMZ_SPR_respawn", [_load,_mark,_lead,_player,_side,_grp,_lives,_unLim,_switch,_startPos,_group,_wp,_init,_timer,_delete,_alwLead,_onShip], true];
 		_idx = _unit addEventHandler ["killed", {_null = _this execVM "SP_respawn.sqf";}];
 	};
 	

@@ -20,8 +20,8 @@ LoadoutSupport_Menu =
 	["Save Respawn Loadout",[3],"",-5,[["expression","_null=[player] execvm 'bon_loadoutpresets\cly_saveloadout.sqf'"]],"1","1"],
 	["Ammo Player",[4],"",-5,[["expression","_null=[player] execVM 'scripts\rearmPlayer.sqf'"]],"1","1"],
 	["Ammo Group Units",[5],"",-5,[["expression","{[_x] execVM 'scripts\rearmUnit.sqf'} forEach units player"]],"1","1"],
-	["LK Init",[6],"",-5,[["expression","_null=[] execVM 'lk\var\lkcom_init.sqf'"]],"1","1"],
-	["COIN",[7],"",-5,[["expression","_null=[] execVM 'lk\var\server_init.sqf'"]],"1","1"],
+	["",[6],"",-5,[["expression","_null=[vehicle player] execVM 'scripts\rearm.sqf'"]],"1","1"],
+	["",[7],"",-5,[["expression","_null=[] execVM 'lk\var\server_init.sqf'"]],"1","1"],
 	["Teleport To Respawn_West",[8],"",-5,[["expression","_null=[] execvm 'scripts\teleport_to_respawn_west.sqf'"]],"1","1"],
 	["Teleport To Respawn_West_1",[9],"",-5,[["expression","_null=[] execvm 'scripts\teleport_to_respawn_west_1.sqf'"]],"1","1"],
 	["Teleport To Respawn_West_2",[10],"",-5,[["expression","_null=[] execvm 'scripts\teleport_to_respawn_west_2.sqf'"]],"1","1"]
@@ -43,7 +43,7 @@ BIS_MENU_GroupCommunication =
 ];
 
 hintSilent "MENU SUPPORT\nAVAILABLE";
-[] execVM "scripts\regroupControls.sqf";
+//[] execVM "scripts\regroupControls.sqf";
 
 //BIS_MENU_GroupCommunication =+ MY_MENU_communication
 //showCommandingMenu "#USER:Main_Menu";

@@ -49,7 +49,9 @@ _newEhId = (vehicle _unit) addEventHandler ["Fired", {
      */
 }];
 (vehicle _unit) setVariable ["rearmUnit_firedEhId", _newEhId];
-//hint parseText format['<t size=''1.25'' color=''#00FFFF''>FIRED EH IS ON!</t>'];
-hintSilent "FIRED EH IS\nOn";
+if (_unit == player) exitWith {
+player sideChat "Group Ammo Eventhandler Installed";
+hint parseText format['<t size=''1.25'' color=''#00FFFF''>Group Ammo Eventhandler ON!</t>'];
+};
 
 //    Unit Name: King (Charlie 1-1),Weapon: M4A1_Aim,Muzzle: M4A1_Aim,Mode: Single,Ammo: B_556x45_Ball,Magazine: 30Rnd_556x45_Stanag,Projectile: B_556x45_Ball
