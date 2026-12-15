@@ -24,17 +24,15 @@ _box = createVehicle [SupportBoxType, _dropPos, [], 0, "CAN_COLLIDE"];
 _box setPos [(getPos _box) select 0, (getPos _box) select 1, 0];
 _box setVectorUp [0,0,1];
 
+_box addAction ["BUILD MASH", "scripts\buildrespawn.sqf", [], 5, false, true, "", ""];
+
 Support_Loaded = Support_Loaded - 1;
 publicVariable "Support_Loaded";
 if (Support_Loaded == 0) then {
-    PosCoin = getPos _box;
-    publicVariable "PosCoin";
-    CoinTrigger setPos PosCoin;
-    COIN setPos PosCoin;
+
 };
 hint "DEPLOYED.";
 droplock = false;
 supportreload_lock = true;
 publicVariable "supportreload_lock";
 if (Support_Loaded < 1) then {_unit removeAction Drop};
-_box addAction ["BUILD MASH", "scripts\buildrespawn.sqf", [], 5, false, true, "", ""];

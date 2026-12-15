@@ -537,8 +537,10 @@ if ("SPR_start" in _this) then {
 	_onCarrierRespawn = true;
 	if (!isNil "CarrierRespawn") then {_onCarrierRespawn = CarrierRespawn;};
 	if (_onShip && _onCarrierRespawn) then {
-		_unit setPosASL [(getPosASL _unit) select 0, (getPosASL _unit) select 1, ((getPosASL _unit) select 2) + 14.9];
+		//_unit setPosASL [(getPosASL _unit) select 0, (getPosASL _unit) select 1, ((getPosASL _unit) select 2) + 15.9];
+		_unit setPosASL [_spawn select 0, _spawn select 1, 15.9];
 		_unit disableAi "MOVE";
+		doStop _unit;
 	} else {
 		_spwnPos = [getMarkerPos (format ["respawn_%1",playerSide]), 40, 180] call BIS_fnc_relPos;
 		_unit setPos _spwnPos;
@@ -617,8 +619,7 @@ if ("SPR_start" in _this) then {
 		_idx = _unit addEventHandler ["killed", {_null = _this execVM "SP_respawn.sqf";}];
 	};
 	
-	//_unit setPosASL [getPos _spawn select 0, getPos _spawn select 1, 15.9];
-	_unit setPos _spawn;
+	_unit setPosASL [_spawn select 0,_spawn select 1,15.9];
 	_unit setDir _mDir;
 	
 	// if custom loadouts.
@@ -670,7 +671,7 @@ if ("SPR_start" in _this) then {
 	//if (player in (units _grp)) then {_grp selectLeader player};
 	if (_lead) then {
 		_grp selectLeader _unit;
-		if (!_player) then {
+		if (!_player && !(_onShip && _onCarrierRespawn)) then {
 			_pos = getPos _unit;
 			_unit doMove [(_pos select 0) + 1,(_pos select 1) + 1,0];
 		};

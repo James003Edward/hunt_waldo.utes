@@ -45,6 +45,40 @@ sleep 8.5;
 /********************* UNIT CREATION ********************/
 _unit = group player createUnit [_unittype, [(getPos bon_recruit_barracks select 0) + 20 - random 40,(getPos bon_recruit_barracks select 1) + 20 - random 40,0], [], 0, "FORM"];
 
+_aiFriendlyPreset = 2;
+_aiDifficulty = 0.5;
+_aiAccuracy = 0.3;
+if !(isNil "GNT_aiFriendlyPreset") then {
+	_aiFriendlyPreset = GNT_aiFriendlyPreset;
+};
+
+switch (_aiFriendlyPreset) do {
+	case 0: {
+		_aiDifficulty = 0.3;
+		_aiAccuracy = 0.2;
+	};
+	case 1: {
+		_aiDifficulty = 0.5;
+		_aiAccuracy = 0.3;
+	};
+	case 2: {
+		_aiDifficulty = 0.7;
+		_aiAccuracy = 0.5;
+	};
+	case 3: {
+		_aiDifficulty = 0.9;
+		_aiAccuracy = 0.8;
+	};
+	default: {
+		_aiDifficulty = 0.5;
+		_aiAccuracy = 0.3;
+	};
+};
+
+_unit setSkill _aiDifficulty;
+_unit setSkill ["aimingAccuracy", _aiAccuracy];
+_unit setVariable ["GNT_skillSet", true];
+
 switch (typeOf _unit) do
 {
 		case "USMC_Soldier_Officer"		: {_unit setVehicleInit "this setRank 'COLONEL'; 	this setVehicleVarName 'Mercer'; 	this setIdentity 'Mercer'";		processInitCommands;};

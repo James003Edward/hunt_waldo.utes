@@ -26,10 +26,6 @@ While{CarrierRespawn} do
 	{
 		arti_action = player addAction ["Call Artillery","scripts_by_Xeno\call_arti.sqf",[],-1,false];
 	};
-	if(_playerType in RespawnBuildSupportRoles) then
-	{
-		buildResp = player addAction ["Build Respawnpoint", "scripts\buildrespawn.sqf",[],5,false,true,"","player in list CoinTrigger"];
-	};
 	[true] execVM "briefing.sqf";
 };
 
@@ -43,12 +39,5 @@ While{true} do
 	{
 		arti_action = player addAction ["Call Artillery","scripts_by_Xeno\call_arti.sqf",[],-1,false];
 	};
-	if(_playerType in RespawnBuildSupportRoles) then
-	{
-		buildResp = player addAction ["Build Respawnpoint", "scripts\buildrespawn.sqf",[],5,false,true,"","player in list CoinTrigger"];
-	};
 	[true] execVM "briefing.sqf";
 };
-
-
-if(true) exitWith{hint "DEBUG: You should never read this."};

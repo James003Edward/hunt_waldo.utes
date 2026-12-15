@@ -60,5 +60,8 @@ if(_this select 0 == Kameny) then
 	EnemiesSpawned=true; publicVariable "EnemiesSpawned";
 };
 
+if !(isNil "GNT_fnc_applyAISkill") then {
+	[] call GNT_fnc_applyAISkill;
+};
 
 if(true) exitWith{};

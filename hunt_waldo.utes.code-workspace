@@ -2,6 +2,15 @@
 	"folders": [
 		{
 			"path": "."
+		},
+		{
+			"path": "../../../../../../AppData/Local/ArmA 2 OA"
+		},
+		{
+			"path": "D:/Steam/steamapps/common/Arma 2 Operation Arrowhead/@tpw_houselights"
+		},
+		{
+			"path": "D:/Steam/steamapps/common/Arma 2 Operation Arrowhead/@JTD"
 		}
 	],
 	"settings": {

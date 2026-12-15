@@ -22,5 +22,3 @@ _box setVectorUp [0,0,1];
 hintSilent parseText "<t size='1' font='Zeppelin33' color='#FFFF00'>Supply box deployed!</t>";
 
 _caller removeAction _actionId;
-
-_box addAction ["BUILD MASH", "scripts\buildrespawn.sqf", [], 5, false, true, "", ""];

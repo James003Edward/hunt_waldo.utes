@@ -61,7 +61,6 @@ player createDiaryRecord["Diary", ["Notes",
 player createDiaryRecord["Diary", ["Notes",
 	"On the carrier you have access to special weapons (dependent on which class you are playing).
 	Request your pilot to bring you to the carrier during the mission, so you can rearm there.
-	Once your team has a respawn point your special weapons will be available there, too.
 	"]
 ];
 player createDiaryRecord["Diary", ["Notes",
@@ -74,7 +73,7 @@ player createDiaryRecord["Diary", ["Notes",
 ];
 player createDiaryRecord["Diary", ["Notes",
 	"Everyone will respawn on the carrier. Since Strelka is cleared the pilot can load a supply box on the carrier,
-	drop it wherever it is appropriate. Near the dropped box let a squad leader, team leader, or engineer build your new respawn point.
+	drop it wherever it is appropriate.
 	"]
 ];
 player createDiaryRecord["Diary", ["Notes",""]];
@@ -84,7 +83,6 @@ player createDiaryRecord["Diary", ["Help",
 	"Tips:
 	- Use your radio menu for mission support options.
 	- Officers, squad leaders, and team leaders can call artillery after LZ and Strelka are cleared.
-	- Squad leaders, team leaders, and engineers can build respawn points near the dropped supply box.
 	- Keep helicopters on the carrier when not in use.
 	"]
 ];

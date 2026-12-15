@@ -1,3 +1,6 @@
+unreleased
+- fixed final "Find Waldo" objective state so it now shows success/failure in the ending sequence and debriefing
+
 v1.4 (final, no more updates for this mission)
 - fixed a small vehicle service issue
 - now all special weapons in ammocrate at respawn point for JIP players

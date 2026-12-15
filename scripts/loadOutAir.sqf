@@ -5,12 +5,10 @@ _vehicleName	= vehicleVarName _vehicle;
 // helis With pilot armed only
 If (typeOf _vehicle in ["MAF_GazelleHOTD","AH6X_EP1","AH6J_EP1","AH6J"]) then 
 {
-_vehicle addMagazineTurret ["120Rnd_CMFlare_Chaff_Magazine",[-1]];
 _vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[-1]];
 _vehicle addMagazineTurret ["38Rnd_FFAR",[-1]];
 _vehicle addMagazineTurret ["8Rnd_Hellfire",[-1]];
 _vehicle addMagazineTurret ["8Rnd_SideWinder_AH64",[-1]];
-_vehicle addWeaponTurret ["CMFlareLauncher",[-1]];
 _vehicle addWeaponTurret ["GAU8",[-1]];
 _vehicle addWeaponTurret ["FFARLauncher",[-1]];
 _vehicle addWeaponTurret ["HellfireLauncher",[-1]];
@@ -22,18 +20,14 @@ If (typeOf _vehicle in ["CH_47F_EP1","Mi17_rockets_RU","UH60M_EP1","MH60S","UH1H
 {	
 _vehicle addMagazineTurret ["8Rnd_Hellfire",[-1]];
 _vehicle addMagazineTurret ["8Rnd_SideWinder_AH64",[-1]];
-_vehicle addMagazineTurret ["120Rnd_CMFlare_Chaff_Magazine",[0]];
 _vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[0]];
-_vehicle addMagazineTurret ["38Rnd_FFAR",[0]];
-_vehicle addMagazineTurret ["8Rnd_Hellfire",[0]];
-_vehicle addMagazineTurret ["8Rnd_SideWinder_AH64",[0]];
+_vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[1]];
+_vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[2]];
 _vehicle addWeaponTurret ["HellfireLauncher",[-1]];
 _vehicle addWeaponTurret ["SideWinderLaucher_AH64",[-1]];
-_vehicle addWeaponTurret ["CMFlareLauncher",[0]];
 _vehicle addWeaponTurret ["GAU8",[0]];
-_vehicle addWeaponTurret ["FFARLauncher",[0]];
-_vehicle addWeaponTurret ["HellfireLauncher",[0]];
-_vehicle addWeaponTurret ["SideWinderLaucher_AH64",[0]];
+_vehicle addWeaponTurret ["GAU8",[1]];
+_vehicle addWeaponTurret ["GAU8",[2]];
 }; 
 
 // helis With special case only
@@ -46,12 +40,12 @@ _vehicle addWeaponTurret ["GAU8",[0]];
 // helis With both pilot and copilot armed
 If (typeOf _vehicle in ["OFrP_Tiger_HAD_CE","AH1Z","AH64D","AH64D_EP1","Ka52","Ka52Black"]) then
 {
-_vehicle addMagazineTurret ["SmokeLauncherMag",[0]];
+_vehicle addMagazineTurret ["8Rnd_Hellfire",[-1]];
+_vehicle addMagazineTurret ["8Rnd_SideWinder_AH64",[-1]];
 _vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[0]];
-_vehicle addMagazineTurret ["38Rnd_FFAR",[0]];
-_vehicle addWeaponTurret ["SmokeLauncher",[0]];
+_vehicle addWeaponTurret ["HellfireLauncher",[-1]];
+_vehicle addWeaponTurret ["SideWinderLaucher_AH64",[-1]];
 _vehicle addWeaponTurret ["GAU8",[0]];
-_vehicle addWeaponTurret ["FFARLauncher",[0]];
 }; 
 
 // planes With pilot armed only
@@ -70,13 +64,11 @@ _vehicle addWeaponTurret ["SideWinderLaucher_AH64",[-1]];
 // planes With pilot and co-pilot armed only
 If (typeOf _vehicle in ["Su34"]) then 
 {
-_vehicle addMagazineTurret ["120Rnd_CMFlare_Chaff_Magazine",[-1]];
 _vehicle addMagazineTurret ["6Rnd_Mk82",[-1]];
 _vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[-1]];
 _vehicle addMagazineTurret ["38Rnd_FFAR",[-1]];
 _vehicle addMagazineTurret ["8Rnd_Hellfire",[-1]];
 _vehicle addMagazineTurret ["8Rnd_SideWinder_AH64",[-1]];
-_vehicle addWeaponTurret ["CMFlareLauncher",[-1]];
 _vehicle addWeaponTurret ["Mk82BombLauncher_6",[-1]];
 _vehicle addWeaponTurret ["GAU8",[-1]];
 _vehicle addWeaponTurret ["FFARLauncher",[-1]];
@@ -87,8 +79,10 @@ _vehicle addWeaponTurret ["SideWinderLaucher_AH64",[-1]];
 // LAV vehicles With gunner armed
 If (typeOf _vehicle in ["LAV25","LAV25_HQ"]) then
 {
+_vehicle addMagazineTurret ["SmokeLauncherMag",[-1]];
 _vehicle addMagazineTurret ["SmokeLauncherMag",[0]];
 _vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[0]];
+_vehicle addWeaponTurret ["SmokeLauncher",[-1]];
 _vehicle addWeaponTurret ["SmokeLauncher",[0]];
 _vehicle addWeaponTurret ["GAU8",[0]];
 }; 
@@ -96,8 +90,10 @@ _vehicle addWeaponTurret ["GAU8",[0]];
 // land vehicles With gunner armed
 If (typeOf _vehicle in ["HMMWV_Armored","HMMWV_M2","HMMWV_TOW","HMMWV_MK19","HMMWV_Avenger"]) then
 {
+_vehicle addMagazineTurret ["SmokeLauncherMag",[-1]];
 _vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[0]];
 _vehicle addMagazineTurret ["38Rnd_FFAR",[0]];
+_vehicle addWeaponTurret ["SmokeLauncher",[-1]];
 _vehicle addWeaponTurret ["GAU8",[0]];
 _vehicle addWeaponTurret ["FFARLauncher",[0]];
 }; 

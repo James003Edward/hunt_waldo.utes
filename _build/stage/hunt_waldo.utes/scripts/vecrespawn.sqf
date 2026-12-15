@@ -44,7 +44,7 @@ _CHECK_MOVE =
 {
 	private ["_time"];
 	_time = time;
-	WaitUntil{(getDammage _vehicle) == 1 || canMove _vehicle || time>_time+1200};
+	WaitUntil{(getDammage _vehicle) == 1 || canMove _vehicle || time>_time+600};
 	if((getDammage _vehicle) == 1 || not canMove _vehicle) then{[] call _DESTRUCT};
 };
 
@@ -52,7 +52,7 @@ _CHECK_FUEL =
 {
 	private ["_time"];
 	_time = time;
-	WaitUntil{(getDammage _vehicle) == 1 || (fuel _vehicle) > 0 || time>_time+1200};
+	WaitUntil{(getDammage _vehicle) == 1 || (fuel _vehicle) > 0 || time>_time+600};
 	if((getDammage _vehicle) == 1 || (fuel _vehicle) == 0) then{[] call _DESTRUCT};
 };
 

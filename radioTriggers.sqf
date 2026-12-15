@@ -82,4 +82,3 @@ _trg10 = createTrigger ["EmptyDetector", [0,0,0]];
 _trg10 setTriggerActivation ["Juliet", "PRESENT", true];
 _trg10 setTriggerText "NEAR ENEMIES";
 _trg10 setTriggerStatements ["this", "_null=[] execVM 'trg_nearEnemy.sqf'", ""];
-

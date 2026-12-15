@@ -11,7 +11,6 @@ Support_Loaded = 0;
 SupportBoxType = "Misc_palletsfoiled";
 AmmoCarrier = "USVehicleBox";
 LeaderSupportRoles = ["USMC_Soldier_Officer", "USMC_Soldier_SL", "USMC_Soldier_TL"];
-RespawnBuildSupportRoles = ["USMC_Soldier_SL", "USMC_Soldier_TL", "USMC_SoldierS_Engineer"];
 droplock=false;
 supportreload_lock = true;
 myMoney = 500;
@@ -121,14 +120,29 @@ if(local Server) then{
 		sleep 2;
 		publicVariable ""PosRespawn"";
 		publicVariable ""supportreload_lock"";
+		publicVariable ""GNT_aiFriendlyPreset"";
+		publicVariable ""GNT_aiEnemyPreset"";
 	";
 	_startHour = floor daytime;
+	_aiFriendlyLevel = 2;
+	_aiEnemyLevel = 2;
 	if !(isNil "paramsArray") then {
 		if ((count paramsArray) > 0) then {
 			_startHour = paramsArray select 0;
 		};
+		if ((count paramsArray) > 1) then {
+			_aiFriendlyLevel = paramsArray select 1;
+		};
+		if ((count paramsArray) > 2) then {
+			_aiEnemyLevel = paramsArray select 2;
+		};
 	};
+	GNT_aiFriendlyPreset = _aiFriendlyLevel;
+	GNT_aiEnemyPreset = _aiEnemyLevel;
+	publicVariable "GNT_aiFriendlyPreset";
+	publicVariable "GNT_aiEnemyPreset";
 	setDate [2009,6,20,_startHour,0];
+	[] execVM "scripts\AI_Accuracy_and_Skill.sqf";
 	[] execVM "scripts\initServer.sqf";
 };
 
@@ -172,10 +186,6 @@ switch (typeOf player) do{
 		MyWeaponPool=Common_WeaponPool+Pionier_WeaponPool;
 		MyMagazinePool=Common_MagazinePool;
 	};	
-};
-
-if ((typeOf player) in RespawnBuildSupportRoles) then {
-	buildResp = player addAction ["Build Respawnpoint", "scripts\buildrespawn.sqf",[],5,false,true,"","player in list CoinTrigger"];
 };
 
 WaitUntil{(count myWeaponPool)>0 && (count myMagazinePool)>0};

@@ -29,11 +29,19 @@ showcinemaborder false;
 //FOLLOWOBJECT
 //**************
 if(not alive _object) then{
+		if !(isNil "obj6") then {
+			tskhnt = [objNull, objNull, obj6, "FAILED"] execVM "CA\Modules\MP\data\scriptCommands\taskHint.sqf";
+			obj6 setTaskState "FAILED";
+		};
 		playMusic "Lose";
 		cutText [format["Waldo has been killed by %1. You failed.", name WaldoKiller], "BLACK OUT",15];
 		WaldoKilled = true;
 }
 	else{
+		if !(isNil "obj6") then {
+			tskhnt = [objNull, objNull, obj6, "SUCCEEDED"] execVM "CA\Modules\MP\data\scriptCommands\taskHint.sqf";
+			obj6 setTaskState "SUCCEEDED";
+		};
 		playMusic "Win";
 		cutText ["Congratulations. Mission accomplished.", "BLACK OUT",15];
 };
