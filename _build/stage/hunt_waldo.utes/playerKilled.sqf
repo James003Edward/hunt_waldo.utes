@@ -50,6 +50,8 @@ _groupUnitsBefore = units _group;
 _slotIndex = _groupUnitsBefore find _plyr;
 _dist = _plyr distance _kilr;
 
+if ((date select 3) < 6 or (date select 3) > 19) then {camUseNVG true} else {camUseNVG false};
+
 //camera initialisation
 _camera = "camera" camCreate getpos _plyr;
 _camera cameraEffect ["internal","back"];
@@ -228,6 +230,15 @@ if (!isNil "CLY_savedLoadout") then {
 	};
 	[player] execVM "bon_loadoutpresets\cly_restoreloadout.sqf";
 };
+
+if (!isNil "drn_fnc_DynamicWeather_RegisterRespawnSync") then {
+	if (!isNil "drn_fnc_DynamicWeather_RequestServerSync") then {
+		[player] call drn_fnc_DynamicWeather_RegisterRespawnSync;
+		[] call drn_fnc_DynamicWeather_RequestServerSync;
+	};
+};
+
+[player] execVM "scripts\night_camo_faces.sqf";
 
 [player,20] execVM "scripts\regen_health.sqf";
 

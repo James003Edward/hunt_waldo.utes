@@ -13,6 +13,8 @@ _vehicle addWeaponTurret ["GAU8",[-1]];
 _vehicle addWeaponTurret ["FFARLauncher",[-1]];
 _vehicle addWeaponTurret ["HellfireLauncher",[-1]];
 _vehicle addWeaponTurret ["SideWinderLaucher_AH64",[-1]];
+
+[_vehicle] execVM "scripts\flareDrop.sqf";
 }; 
 
 // helis With copilot armed or gunners only
@@ -28,6 +30,8 @@ _vehicle addWeaponTurret ["SideWinderLaucher_AH64",[-1]];
 _vehicle addWeaponTurret ["GAU8",[0]];
 _vehicle addWeaponTurret ["GAU8",[1]];
 _vehicle addWeaponTurret ["GAU8",[2]];
+
+[_vehicle] execVM "scripts\flareDrop.sqf";
 }; 
 
 // helis With special case only
@@ -35,6 +39,8 @@ If (typeOf _vehicle in ["UH1H_TK_GUE_EP1"]) then
 {	
 _vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[0]];
 _vehicle addWeaponTurret ["GAU8",[0]];
+
+[_vehicle] execVM "scripts\flareDrop.sqf";
 }; 
 	
 // helis With both pilot and copilot armed
@@ -46,6 +52,8 @@ _vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[0]];
 _vehicle addWeaponTurret ["HellfireLauncher",[-1]];
 _vehicle addWeaponTurret ["SideWinderLaucher_AH64",[-1]];
 _vehicle addWeaponTurret ["GAU8",[0]];
+
+[_vehicle] execVM "scripts\flareDrop.sqf";
 }; 
 
 // planes With pilot armed only
@@ -59,6 +67,8 @@ _vehicle addWeaponTurret ["GAU8",[-1]];
 _vehicle addWeaponTurret ["FFARLauncher",[-1]];
 _vehicle addWeaponTurret ["HellfireLauncher",[-1]];
 _vehicle addWeaponTurret ["SideWinderLaucher_AH64",[-1]];
+
+[_vehicle] execVM "scripts\flareDrop.sqf";
 }; 
 
 // planes With pilot and co-pilot armed only
@@ -74,6 +84,8 @@ _vehicle addWeaponTurret ["GAU8",[-1]];
 _vehicle addWeaponTurret ["FFARLauncher",[-1]];
 _vehicle addWeaponTurret ["HellfireLauncher",[-1]];
 _vehicle addWeaponTurret ["SideWinderLaucher_AH64",[-1]];
+
+[_vehicle] execVM "scripts\flareDrop.sqf";
 }; 
 
 // LAV vehicles With gunner armed
@@ -85,6 +97,8 @@ _vehicle addMagazineTurret ["1350Rnd_30mmAP_A10",[0]];
 _vehicle addWeaponTurret ["SmokeLauncher",[-1]];
 _vehicle addWeaponTurret ["SmokeLauncher",[0]];
 _vehicle addWeaponTurret ["GAU8",[0]];
+
+[_vehicle] execVM "scripts\smokeDrop.sqf";
 }; 
 
 // land vehicles With gunner armed
@@ -96,6 +110,8 @@ _vehicle addMagazineTurret ["38Rnd_FFAR",[0]];
 _vehicle addWeaponTurret ["SmokeLauncher",[-1]];
 _vehicle addWeaponTurret ["GAU8",[0]];
 _vehicle addWeaponTurret ["FFARLauncher",[0]];
+
+[_vehicle] execVM "scripts\smokeDrop.sqf";
 }; 
 
 // boats With pilot and co-pilot armed only
@@ -112,6 +128,8 @@ _vehicle addWeaponTurret ["GAU8",[-1]];
 _vehicle addWeaponTurret ["FFARLauncher",[-1]];
 _vehicle addWeaponTurret ["HellfireLauncher",[-1]];
 _vehicle addWeaponTurret ["SideWinderLaucher_AH64",[-1]];
+
+[_vehicle] execVM "scripts\smokeDrop.sqf";
 }; 
 
 _vehicle addEventHandler ["Fired", {

@@ -9,7 +9,6 @@ class Mission
 		"ca_missions_alternativeinjurysimulation",
 		"ca_missions_garbagecollector",
 		"camisc3",
-		"ca_highcommand",
 		"ca_modules_clouds",
 		"CAWheeled",
 		"warfarebuildings",
@@ -2224,7 +2223,7 @@ class Mission
 		};
 		class Item29
 		{
-			position[]={1393.6877,0.37538141,969.67896};
+			position[]={1393.6877,0.25044295,971.11938};
 			id=133;
 			side="EMPTY";
 			vehicle="RHIB2Turret";
@@ -2393,7 +2392,7 @@ class Mission
 			interruptable=1;
 			age="UNKNOWN";
 			name="Reloading_boxes";
-			expCond="(typeOf (vehicle player) == ""UH1Y"") && vehicle player in thislist && not supportreload_lock";
+			expCond="((typeOf (vehicle player) == ""UH1Y"") || (typeOf (vehicle player) == ""RHIB"") || (typeOf (vehicle player) == ""RHIB2Turret"")) && vehicle player in thislist && not supportreload_lock";
 			expActiv="sprtreload = [vehicle player] execVM ""scripts\reload_support.sqf""";
 			class Effects
 			{
@@ -2438,7 +2437,7 @@ class Mission
 			age="UNKNOWN";
 			name="Strelkalist";
 			expCond="(((count thislist)<5 && Radio1Down) || Cleared_Strelka) && (not isNull obj2)";
-			expActiv="tsk = [""Strelka""] execVM ""Briefing_live.sqf""; Cleared_Strelka=true; tskhnt = [objNull, ObjNull, obj2, ""SUCCEEDED""] execVM ""CA\Modules\MP\data\scriptCommands\taskHint.sqf""; obj2 setTaskState ""SUCCEEDED""; ""Clear_Strelka"" setMarkerColor ""ColorGreenAlpha""; Objective=Airfield;";
+			expActiv="tsk = [""Strelka""] execVM ""Briefing_live.sqf""; Cleared_Strelka=true; obj2 setTaskState ""SUCCEEDED""; ""Clear_Strelka"" setMarkerColor ""ColorGreenAlpha""; Objective=Airfield;";
 			class Effects
 			{
 			};
@@ -2455,7 +2454,7 @@ class Mission
 			age="UNKNOWN";
 			name="LZlist";
 			expCond="(this || Cleared_LZ) && (not isNull obj1)";
-			expActiv="Cleared_LZ=true; tskhnt = [objNull, ObjNull, obj1, ""SUCCEEDED""] execVM ""CA\Modules\MP\data\scriptCommands\taskHint.sqf""; obj1 setTaskState ""SUCCEEDED""; ""ClearLZ"" setMarkerColor ""ColorGreenAlpha""";
+			expActiv="Cleared_LZ=true; obj1 setTaskState ""SUCCEEDED""; ""ClearLZ"" setMarkerColor ""ColorGreenAlpha""";
 			class Effects
 			{
 			};
@@ -2486,7 +2485,7 @@ class Mission
 			interruptable=1;
 			age="UNKNOWN";
 			expCond="(((count thislist)<8 && Cleared_Strelka && EnemiesSpawned) || Cleared_Airfield) && (not isNull obj3)";
-			expActiv="tsk = [""Airfield""] execVM ""Briefing_live.sqf""; Cleared_Airfield=true; {_x lock false}foreach [T901,T902]; ""ClearAirfield"" setMarkerColor ""ColorGreenAlpha""; EnemiesSpawned=false; {_x removeAllEventHandlers ""Hit""}foreach [Tun2,Tun3,BMP1,Vod1,Tank1]; tskhnt = [objNull, ObjNull, obj3, ""SUCCEEDED""] execVM ""CA\Modules\MP\data\scriptCommands\taskHint.sqf""; Objective=Kameny;";
+			expActiv="tsk = [""Airfield""] execVM ""Briefing_live.sqf""; Cleared_Airfield=true; {_x lock false}foreach [T901,T902]; ""ClearAirfield"" setMarkerColor ""ColorGreenAlpha""; EnemiesSpawned=false; {_x removeAllEventHandlers ""Hit""}foreach [Tun2,Tun3,BMP1,Vod1,Tank1]; Objective=Kameny;";
 			class Effects
 			{
 			};
@@ -2504,7 +2503,7 @@ class Mission
 			interruptable=1;
 			age="UNKNOWN";
 			expCond="(((count thislist)<10 && Cleared_Airfield && EnemiesSpawned) || Cleared_Kameny) && (not isNull obj5)";
-			expActiv="tsk = [""Kameny""] execVM ""Briefing_live.sqf""; Cleared_Kameny=true; hint ""Kameny is cleared of enemy. Waldo must be in one of these houses. Bring him to the LHD. Alive!""; ""ClearKameny"" setMarkerColor ""ColorGreenAlpha""; EnemiesSpawned=false; tskhnt = [objNull, ObjNull, obj5, ""SUCCEEDED""] execVM ""CA\Modules\MP\data\scriptCommands\taskHint.sqf"";";
+			expActiv="tsk = [""Kameny""] execVM ""Briefing_live.sqf""; Cleared_Kameny=true; hint ""Kameny is cleared of enemy. Waldo must be in one of these houses. Bring him to the LHD. Alive!""; ""ClearKameny"" setMarkerColor ""ColorGreenAlpha""; EnemiesSpawned=false;";
 			class Effects
 			{
 			};

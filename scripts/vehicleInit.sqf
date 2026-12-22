@@ -10,7 +10,8 @@ _null = [_vehicle, 20] execVM "scripts\vehicleArmor.sqf";
 _null = [_vehicle] execVM "scripts\vehicledrivercheck.sqf";
 _null = [_vehicle] execVM "scripts\vehicle_ammo_refill.sqf";
 _null = [_vehicle] execVM 'scripts\loadoutAir.sqf';
-//_null = [_vehicle] execVM 'scripts\SeatAction\seat_action.sqf';
+
+_null = [_vehicle, 500] execVM "scripts\GNT_Lookout.sqf";
 
 _vehicle setVehicleLock "unlocked";
 

@@ -223,7 +223,7 @@ XFIRE_A2Shuffle = {
 		"_skipRequested",
 		"_musicEnabled"
 	];
-
+/* 
 	_candidates = [
 		"EP1_Track01",
 		"EP1_Track01D",
@@ -246,6 +246,70 @@ XFIRE_A2Shuffle = {
 		"EP1_Track13V",
 		"EP1_Track14",
 		"EP1_Track15"
+	];
+ */
+/*  
+	_candidates = [
+		"PMC_Track01",
+		"PMC_Track02",
+		"PMC_Track03",
+		"PMC_Track04",
+		"PMC_Track05",
+		"PMC_Track06"
+	];
+ */
+/* 
+ 	_candidates = [
+		"BAF_Track01",
+		"BAF_Track02",
+		"BAF_Track03",
+		"BAF_Track04",
+		"BAF_Track05",
+		"BAF_Track06"
+	];
+ */
+
+ 	_candidates = [
+		"Track01_Dead_Forest",
+		"Track02_Insertion",
+		"Track03_First_To_Fight",
+		"Track04_Reinforcements",
+		"Track05_Warpath",
+		"Track06_Abandoned_Battlespace",
+		"Track07_Last_Men_Standing",
+		"Track08_Harvest_Red",
+		"Track09_Movement_To_Contact",
+		"Track10_Logistics",
+		"Track11_Large_Scale_Assault",
+		"Track12_The_Movement",
+		"Track13_Sharping_Knives",
+		"Track14_Close_Quarter_Combat",
+		"Track15_Morning_Sortie",
+		"Track16_Valentine",
+		"Track17_Marauder_Song",
+		"Track18_Ghost_Waltz",
+		"Track19_Debriefing",
+		"Track20_Badlands",
+		"Track21_Rise_Of_The_Fallen",
+		"Track22_Chernarussian_Anthem",
+		"Track26_Organ_Works",
+		"Track27_Killing_Machines",
+		"Ambient01_Cold_Wind",
+		"Ambient02_Vague_Shapes",
+		"Ambient03_Indian_Summer",
+		"Ambient04_Electronic_Warfare",
+		"Ambient05_Cobalt",
+		"Ambient06_Khe_Sanh_Riff",
+		"Ambient07_Manhattan",
+		"Ambient08_Reforger",
+		"Short01_Defcon_Three",
+		"ToWar",
+		"AllHelllBreaksLoose",
+		"Fallout",
+		"Defcon",
+		"Wasteland",
+		"SkyNet",
+		"MAD"
 	];
 
 	_playlist = [];

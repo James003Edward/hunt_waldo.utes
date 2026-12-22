@@ -66,23 +66,18 @@ _DESTRUCT =
 	_vehicle = _typ createVehicle _pos;
 	_vehicle setPosASL [_pos select 0, _pos select 1, 15.9];
 	_vehicle setDir _dir;
+	_vehicle setVehicleInit "_null = [this] execVM 'scripts\vehicleInit.sqf'";
+	processInitCommands;
 	if(_typ=="MH60S") then
 	{
 		_vehicle setVehicleInit "MH60=this; lift = [this] execVM 'scripts_by_Xeno\x_helilift.sqf'; _null = [this] execVM 'scripts\vehicle_ammo_refill.sqf'";
 		processInitCommands;
 	};
-	if(_typ=="UH1Y" || _typ=="F35B") then
-	{
-		_vehicle setVehicleInit "_null = [this] execVM 'scripts\vehicleInit.sqf'";
-		processInitCommands;
-	};
-	if(_typ=="UH1Y") then
+	if((_typ=="UH1Y") || (_typ=="RHIB") || (_typ=="RHIB2Turret")) then
 	{
 		if(Support_Loaded>0) then{Support_Loaded=0; publicVariable "Support_Loaded"; supportreload_lock=false; publicVariable "supportreload_lock"};
 	};
-	[_vehicle] execVM "scripts\vehicledrivercheck.sqf";
 };
-
 
 While{true} do{
 	WaitUntil{(getDammage _vehicle) > 0.9 || not(canMove _vehicle) || (fuel _vehicle) == 0};

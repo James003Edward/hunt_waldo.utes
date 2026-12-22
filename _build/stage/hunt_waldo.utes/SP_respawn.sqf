@@ -537,10 +537,10 @@ if ("SPR_start" in _this) then {
 	_onCarrierRespawn = true;
 	if (!isNil "CarrierRespawn") then {_onCarrierRespawn = CarrierRespawn;};
 	if (_onShip && _onCarrierRespawn) then {
-		//_unit setPosASL [(getPosASL _unit) select 0, (getPosASL _unit) select 1, ((getPosASL _unit) select 2) + 15.9];
 		_unit setPosASL [_spawn select 0, _spawn select 1, 15.9];
 		_unit disableAi "MOVE";
 		doStop _unit;
+		_unit stop true;
 	} else {
 		_spwnPos = [getMarkerPos (format ["respawn_%1",playerSide]), 40, 180] call BIS_fnc_relPos;
 		_unit setPos _spwnPos;

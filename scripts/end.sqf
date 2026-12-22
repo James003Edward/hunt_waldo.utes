@@ -30,7 +30,6 @@ showcinemaborder false;
 //**************
 if(not alive _object) then{
 		if !(isNil "obj6") then {
-			tskhnt = [objNull, objNull, obj6, "FAILED"] execVM "CA\Modules\MP\data\scriptCommands\taskHint.sqf";
 			obj6 setTaskState "FAILED";
 		};
 		playMusic "Lose";
@@ -39,7 +38,6 @@ if(not alive _object) then{
 }
 	else{
 		if !(isNil "obj6") then {
-			tskhnt = [objNull, objNull, obj6, "SUCCEEDED"] execVM "CA\Modules\MP\data\scriptCommands\taskHint.sqf";
 			obj6 setTaskState "SUCCEEDED";
 		};
 		playMusic "Win";

@@ -1,5 +1,6 @@
 unreleased
 - fixed final "Find Waldo" objective state so it now shows success/failure in the ending sequence and debriefing
+- removed legacy `CA\Modules\MP\data\scriptCommands\taskHint.sqf` calls that were generating repeated RPT script errors
 
 v1.4 (final, no more updates for this mission)
 - fixed a small vehicle service issue

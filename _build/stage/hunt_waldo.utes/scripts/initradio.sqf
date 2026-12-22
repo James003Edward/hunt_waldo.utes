@@ -18,7 +18,6 @@ if(!isNil "Radio2" && {_radio == Radio2}) then
     Radio2Down=true; publicVariable "Radio2Down";
     "DestroyRadar2" setMarkerColor "ColorGreenAlpha";
     obj4 setTaskState "SUCCEEDED";
-    [objNull, ObjNull, obj4, "SUCCEEDED"] execVM "CA\Modules\MP\data\scriptCommands\taskHint.sqf";
 };
 
 if(true) exitWith{};

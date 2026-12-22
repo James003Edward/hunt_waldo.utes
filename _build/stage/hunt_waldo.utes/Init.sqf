@@ -47,7 +47,6 @@ halo_check_group=false;publicVariable "halo_check_group";
 	if(_this select 1) then{
 		obj4 setTaskState "SUCCEEDED";
 		"DestroyRadar2" setMarkerColor "ColorGreenAlpha";
-		[objNull, ObjNull, obj4, "SUCCEEDED"] execVM "CA\Modules\MP\data\scriptCommands\taskHint.sqf";
 	};
 };
 
@@ -123,7 +122,7 @@ if(local Server) then{
 		publicVariable ""GNT_aiFriendlyPreset"";
 		publicVariable ""GNT_aiEnemyPreset"";
 	";
-	_startHour = floor daytime;
+	_startHour = getNumber (missionConfigFile >> "defvalueParam1");
 	_aiFriendlyLevel = 2;
 	_aiEnemyLevel = 2;
 	if !(isNil "paramsArray") then {
@@ -149,6 +148,11 @@ if(local Server) then{
 /*****************************************************************************************************/
 /*************************************** Start Client Init script ************************************/
 /*****************************************************************************************************/
+
+[] execVM "DRN\DynamicWeatherEffects\DynamicWeatherEffects.sqf";
+{
+	[_x] execVM "scripts\night_camo_faces.sqf";
+} forEach (if (isMultiplayer) then {playableUnits} else {switchableUnits});
 
 [MH60] execVM "scripts_by_Xeno\x_helilift.sqf";
 
@@ -219,7 +223,6 @@ if(not CarrierRespawn) then
 /****************************** (Never) ending stuff *************************************************/
 /*****************************************************************************************************/
 
-//[] execVM "lk\var\lkcom_init.sqf";
 [] execVM "scripts\initarti.sqf";
 [] execVM "scripts\initPlayer.sqf";
 [] execVM "scripts\menu.sqf";
@@ -305,17 +308,20 @@ onGroupIconClick  {
 [Delta] execVM "bon_loadoutpresets\bon_group_loadout_presets.sqf";
 [Foxtrot] execVM "bon_loadoutpresets\bon_group_loadout_presets.sqf";
 
-{if (( !isPlayer _x ) and (_x hasWeapon "BINOCULAR" )) then  {_x removeweapon "BINOCULAR"}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
+aiEH = {
+	{if (( !isPlayer _x ) and (_x hasWeapon "BINOCULAR" )) then  {_x removeweapon "BINOCULAR"}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
 
-{if (( !isPlayer _x ) and (_x hasWeapon "BINOCULAR_VECTOR" )) then  {_x removeweapon "BINOCULAR_VECTOR"}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
+	{if (( !isPlayer _x ) and (_x hasWeapon "BINOCULAR_VECTOR" )) then  {_x removeweapon "BINOCULAR_VECTOR"}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
 
-{if (( !isPlayer _x ) and (_x hasWeapon "LASERDESIGNATOR" )) then  {_x removeweapon "LASERDESIGNATOR"}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
+	{if (( !isPlayer _x ) and (_x hasWeapon "LASERDESIGNATOR" )) then  {_x removeweapon "LASERDESIGNATOR"}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
 
-{if (( !isPlayer _x ) and (_x hasWeapon "ACE_Rangefinder_OD" )) then  {_x removeweapon "ACE_Rangefinder_OD"}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
+	{if (( !isPlayer _x ) and (_x hasWeapon "ACE_Rangefinder_OD" )) then  {_x removeweapon "ACE_Rangefinder_OD"}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
 
-{if (!isPlayer _x) then {_x addEventHandler["Fired",{if(_this select 2=="HandGrenadeMuzzle")then{deleteVehicle(_this select 6);};}];}} forEach units player;
+	{if (!isPlayer _x) then {_x addEventHandler["Fired",{if(_this select 2=="HandGrenadeMuzzle")then{deleteVehicle(_this select 6);};}];}} forEach units player;
 
-{if (!isPlayer _x) then {_x addAction ["<t color='#949494'>Dismiss</t>",BON_RECRUIT_PATH+"dismiss.sqf",[],-10,false,true,""];}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
+	{if (!isPlayer _x) then {_x addAction ["<t color='#949494'>Dismiss</t>",BON_RECRUIT_PATH+"dismiss.sqf",[],-10,false,true,""];}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
+};
+call aiEH;
 
 playerEH = {
 	{if (isPlayer _x) then {_x addEventHandler["Fired",{if((_this select 1) in ["Put","Throw"])then{(_this select 0) addMagazine (_this select 5)};}];}} forEach units player;
@@ -330,7 +336,7 @@ playerEH = {
 
 	{if (isPlayer _x) then {_x addAction ["<t color='#00FFFF'>Heal Self</t>","healSelf\healSelf.sqf",[],-99,false,false,"","((_target == _this) and (damage _target) > 0.1)"];}} forEach (if ismultiplayer then {playableunits} else {switchableunits});
 };
-player call playerEH;
+call playerEH;
 
 //===SinglePlayer_respawn===//																																
 if !(isMultiplayer) 		then {	

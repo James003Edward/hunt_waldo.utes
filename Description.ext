@@ -40,7 +40,7 @@ enableItemsDropping = 0;
 
 titleParam1="Time Of Day";
 valuesParam1[]={6,9,12,15,18,21,24,3};
-defvalueParam1=9;
+defvalueParam1=24;
 textsParam1[]={"06:00","09:00","12:00","15:00","18:00","21:00","24:00","03:00"};
 
 titleParam2="Friendly AI Skill";
@@ -180,7 +180,7 @@ class CfgIdentities
 	class Charlie1_1
 	{
 		name="King (Charlie 1-1)";
-		face="face05_baf";
+		face="face15";
 		glasses="Tactical";
 		speaker="Male05EN";
 		pitch=0.97;
@@ -188,7 +188,7 @@ class CfgIdentities
 	class Charlie1_2
 	{
 		name="Hill (Charlie 1-2)";
-		face="face01_baf";
+		face="face11";
 		glasses="Tactical";
 		speaker="Male03EN";
 		pitch=0.97;
@@ -196,7 +196,7 @@ class CfgIdentities
 	class Charlie1_3
 	{
 		name="Harrington (Charlie 1-3)";
-		face="face02_baf";
+		face="face12";
 		glasses="Tactical";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -204,7 +204,7 @@ class CfgIdentities
 	class Charlie1_4
 	{
 		name="Sutherland (Charlie 1-4)";
-		face="face03_baf";
+		face="face13";
 		glasses="Tactical";
 		speaker="Male05EN";
 		pitch=0.97;
@@ -212,7 +212,7 @@ class CfgIdentities
 	class Charlie1_5
 	{
 		name="Bennett (Charlie 1-5)";
-		face="face04_baf";
+		face="face14";
 		glasses="Tactical";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -220,7 +220,7 @@ class CfgIdentities
 	class Charlie1_6
 	{
 		name="Carter (Charlie 1-6)";
-		face="face06_baf";
+		face="face16";
 		glasses="Tactical";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -324,7 +324,7 @@ class CfgIdentities
 	class Mercer
 	{
 		name="Mercer";
-		face="face04";
+		face="face84";
 		glasses="Delta_Glasses";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -332,7 +332,7 @@ class CfgIdentities
 	class Dalton
 	{
 		name="Dalton";
-		face="face01";
+		face="face81";
 		glasses="Delta_Glasses";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -340,7 +340,7 @@ class CfgIdentities
 	class Louis
 	{
 		name="Louis";
-		face="face02";
+		face="face82";
 		glasses="Delta_Glasses";
 		speaker="Male05EN";
 		pitch=0.97;
@@ -348,7 +348,7 @@ class CfgIdentities
 	class Maclemar
 	{
 		name="Maclemar";
-		face="default";
+		face="face79";
 		glasses="Tactical";
 		speaker="Female01EN_EP1";
 		pitch=0.95;
@@ -356,7 +356,7 @@ class CfgIdentities
 	class Smith
 	{
 		name="Smith";
-		face="face08";
+		face="face18";
 		glasses="Delta_Glasses";
 		speaker="Male04_BAF";
 		pitch=0.95;
@@ -364,7 +364,7 @@ class CfgIdentities
 	class Harrington
 	{
 		name="Harrington";
-		face="face07_baf";
+		face="face17";
 		glasses="Tactical";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -372,7 +372,7 @@ class CfgIdentities
 	class Sutherland
 	{
 		name="Sutherland";
-		face="face09_baf";
+		face="face19";
 		glasses="Tactical";
 		speaker="Male05EN";
 		pitch=0.97;
@@ -380,7 +380,7 @@ class CfgIdentities
 	class Bennett
 	{
 		name="Bennett";
-		face="face08_baf";
+		face="face48";
 		glasses="Tactical";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -388,7 +388,7 @@ class CfgIdentities
 	class Carter
 	{
 		name="Carter";
-		face="face08_baf";
+		face="face58";
 		glasses="Tactical";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -396,7 +396,7 @@ class CfgIdentities
 	class Mcknight
 	{
 		name="Mcknight";
-		face="face05";
+		face="face15";
 		glasses="Tactical";
 		speaker="Male05EN";
 		pitch=0.97;
@@ -404,7 +404,7 @@ class CfgIdentities
 	class Campbell
 	{
 		name="Campbell";
-		face="face04";
+		face="face14";
 		glasses="Delta_Glasses";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -412,7 +412,7 @@ class CfgIdentities
 	class Mitchell
 	{
 		name="Mitchell";
-		face="face01";
+		face="face11";
 		glasses="Delta_Glasses";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -420,7 +420,7 @@ class CfgIdentities
 	class Grady
 	{
 		name="Grady";
-		face="face04";
+		face="face14";
 		glasses="Delta_Glasses";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -428,7 +428,7 @@ class CfgIdentities
 	class McKenna
 	{
 		name="McKenna";
-		face="face01";
+		face="face51";
 		glasses="Delta_Glasses";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -436,7 +436,7 @@ class CfgIdentities
 	class Archer
 	{
 		name="Archer";
-		face="face01";
+		face="face61";
 		glasses="Delta_Glasses";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -444,7 +444,7 @@ class CfgIdentities
 	class Walker
 	{
 		name="Walker";
-		face="face05";
+		face="face55";
 		glasses="Tactical";
 		speaker="Male05EN";
 		pitch=0.97;
@@ -452,7 +452,7 @@ class CfgIdentities
 	class Mason
 	{
 		name="Mason";
-		face="face01";
+		face="face71";
 		glasses="Delta_Glasses";
 		speaker="Male03EN";
 		pitch=0.97;
@@ -460,7 +460,7 @@ class CfgIdentities
 	class Hayes
 	{
 		name="Hayes";
-		face="face02";
+		face="face72";
 		glasses="Delta_Glasses";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -468,7 +468,7 @@ class CfgIdentities
 	class Callahan
 	{
 		name="Callahan";
-		face="face03";
+		face="face73";
 		glasses="Delta_Glasses";
 		speaker="Male05EN";
 		pitch=0.97;
@@ -476,7 +476,7 @@ class CfgIdentities
 	class Drake
 	{
 		name="Drake";
-		face="default";
+		face="face93";
 		glasses="Delta_Glasses";
 		speaker="Male05EN";
 		pitch=0.97;
@@ -484,7 +484,7 @@ class CfgIdentities
 	class Pierce
 	{
 		name="Pierce";
-		face="default";
+		face="face94";
 		glasses="Delta_Glasses";
 		speaker="Male03EN";
 		pitch=0.97;
@@ -492,7 +492,7 @@ class CfgIdentities
 	class Graves
 	{
 		name="Graves";
-		face="default";
+		face="face95";
 		glasses="Delta_Glasses";
 		speaker="Male04EN";
 		pitch=0.97;
@@ -500,7 +500,7 @@ class CfgIdentities
 	class Herrera
 	{
 		name="Herrera";
-		face="default";
+		face="face96";
 		glasses="Delta_Glasses";
 		speaker="Male05EN";
 		pitch=0.97;

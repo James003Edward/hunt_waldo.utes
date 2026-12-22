@@ -2,7 +2,7 @@ if(not local player) exitWith{};
 
 _unit = _this select 0;
 
-if(((driver (vehicle _unit)) != player) || typeOf (vehicle _unit) != "UH1Y" || Support_Loaded >= 1) exitWith{};
+if(((driver (vehicle _unit)) != player) || typeOf (vehicle _unit) != "UH1Y" || typeOf (vehicle _unit) != "RHIB" || typeOf (vehicle _unit) != "RHIB2Turret" || Support_Loaded >= 1) exitWith{};
 if(supportreload_lock) exitWith{};
 WaitUntil{(getPos _unit select 2)<2 || not(_unit in list Reloading_boxes)};
 if(not(_unit in list Reloading_boxes)) exitWith{};
