@@ -3,6 +3,8 @@ private ["_unit","_backpack","_backpackType","_backpackMags","_backpackWeapons"]
 if (count _this == 0) exitWith {
 	diag_log "CLY loadout: No unit provided for saving.";
 	hint "Unable to save loadout.";
+	sleep 6;
+	hintSilent "";
 };
 
 if (count _this > 1) then {
@@ -14,10 +16,14 @@ if (count _this > 1) then {
 if (isNil "_unit" || {typeName _unit != "OBJECT"}) exitWith {
 	diag_log "CLY loadout: Invalid unit provided for saving.";
 	hint "Unable to save loadout.";
+	sleep 6;
+	hintSilent "";
 };
 if (isNull _unit || !local _unit) exitWith {
 	diag_log "CLY loadout: Cannot save loadout for a null or non-local unit.";
 	hint "Unable to save loadout.";
+	sleep 6;
+	hintSilent "";
 };
 
 _backpack = unitBackpack _unit;
@@ -52,3 +58,5 @@ CLY_fnc_registerLoadoutRespawn = {
 
 [_unit] call CLY_fnc_registerLoadoutRespawn;
 hint "Loadout saved!";
+sleep 6;
+hintSilent "";

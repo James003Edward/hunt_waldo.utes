@@ -31,11 +31,11 @@ if(_loadoutclass != "" && _classremaining == 0) exitWith{hint "Team limits alrea
 closeDialog 0;
 _process = "";
 for "_i" from 0 to 4 do {
-	hintSilent format["Equipping (%1) %2",_loadoutclass,_process];
+	//hintSilent format["Equipping (%1) %2",_loadoutclass,_process];
 	sleep 0.5 + random 1;
 	_process = _process + ".";
 };
-hint ""; 
+//hint ""; 
 
 if(_loadoutclass != "" && _classremaining >= 0) then{
 	missionNamespace setVariable [_loadoutclass,_classremaining - 1];

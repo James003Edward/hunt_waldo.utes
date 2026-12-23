@@ -2380,7 +2380,7 @@ class Mission
 	};
 	class Sensors
 	{
-		items=23;
+		items=27;
 		class Item0
 		{
 			position[]={1366.8873,15.885103,1011.2068};
@@ -2392,7 +2392,7 @@ class Mission
 			interruptable=1;
 			age="UNKNOWN";
 			name="Reloading_boxes";
-			expCond="((typeOf (vehicle player) == ""UH1Y"") || (typeOf (vehicle player) == ""RHIB"") || (typeOf (vehicle player) == ""RHIB2Turret"")) && vehicle player in thislist && not supportreload_lock";
+			expCond="typeOf (vehicle player) == ""UH1Y"" && vehicle player in thislist && not supportreload_lock";
 			expActiv="sprtreload = [vehicle player] execVM ""scripts\reload_support.sqf""";
 			class Effects
 			{
@@ -2750,6 +2750,7 @@ class Mission
 			position[]={4208.4634,28.912012,3052.8955};
 			a=500;
 			b=500;
+			activationBy="EAST";
 			timeoutMin=20;
 			timeoutMid=20;
 			timeoutMax=20;
@@ -2758,6 +2759,64 @@ class Mission
 			text="ARTY_MASH_TEST";
 			name="ARTY_MASH_TEST";
 			expActiv="{ if (alive _x && side _x == east) then { _x setDamage 1; };  } forEach (thisList + [Radio1]);";
+			class Effects
+			{
+			};
+		};
+		class Item23
+		{
+			position[]={4234.2949,27.695911,3054.7725};
+			interruptable=1;
+			age="UNKNOWN";
+			expCond="!alive Radio1";
+			expActiv="hintsilent ""Radio1 Destroyed!""";
+			class Effects
+			{
+			};
+		};
+		class Item24
+		{
+			position[]={1396.0033,0.11301626,942.03278};
+			a=20;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			expCond="player in thisList && (getPos player select 2)<2";
+			expActiv="hint ""Player height under 2"";";
+			class Effects
+			{
+			};
+		};
+		class Item25
+		{
+			position[]={1395.9514,-0.03478843,939.09698};
+			a=20;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			expCond="player in thisList && (getPos player select 2)>2";
+			expActiv="hint ""Player height over 2"";";
+			class Effects
+			{
+			};
+		};
+		class Item26
+		{
+			position[]={1396.2015,0.53728759,944.97266};
+			a=8;
+			b=34;
+			rectangular=1;
+			activationBy="ANY";
+			repeating=1;
+			interruptable=1;
+			age="UNKNOWN";
+			name="Reloading_boxes2";
+			expCond="typeOf (vehicle player) == ""RHIB"" || typeOf (vehicle player) == ""RHIB2Turret"" && vehicle player in thislist && not supportreload_lock";
+			expActiv="sprtreload = [vehicle player] execVM ""scripts\reload_support2.sqf""";
 			class Effects
 			{
 			};
