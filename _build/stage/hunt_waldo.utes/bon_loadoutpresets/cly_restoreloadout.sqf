@@ -4,10 +4,14 @@ _unit = _this select 0;
 if (isNull _unit || !local _unit) exitWith {
 	diag_log "CLY loadout: Cannot restore loadout for a null or non-local unit.";
 	hint "Unable to restore loadout.";
+	sleep 6;
+	hintSilent "";
 };
 if (isNil "CLY_savedLoadout") exitWith {
 	diag_log "CLY loadout: No saved loadout to restore.";
 	hint "No saved loadout to restore.";
+	sleep 6;
+	hintSilent "";
 };
 
 _weapons = CLY_savedLoadout select 0;
@@ -38,6 +42,8 @@ if (_backpackType != "") then {
 	} else {
 		diag_log format ["CLY loadout: Failed to restore backpack %1.",_backpackType];
 		hint format ["Unable to restore backpack %1.",_backpackType];
+		sleep 6;
+		hintSilent "";
 	};
 };
 
@@ -58,4 +64,6 @@ if (isPlayer _unit) then {
 
 if (_backpackType == "" || !isNull _backpack) then {
 	hint "Loadout restored!";
+	sleep 6;
+	hintSilent "";
 };

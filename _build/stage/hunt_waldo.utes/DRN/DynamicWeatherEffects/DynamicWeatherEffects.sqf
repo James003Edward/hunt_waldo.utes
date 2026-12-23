@@ -99,7 +99,13 @@ _maxRainIntervalTimeMin = (_maxWeatherChangeTimeMin + _maxTimeBetweenWeatherChan
 // immedeate new rain interval. (Suggested value: false).
 _forceRainToStopAfterOneRainInterval = false;
 
-
+ //["DynamicWeatherEffects v2.00 by Engima", "PLAIN DOWN"];
+[] spawn {
+sleep 25;
+hintsilent "DynamicWeatherEffects v2.00 by Engima";
+sleep 5;
+hintsilent "";
+};
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Don't touch anything beneath this line
 
@@ -335,8 +341,6 @@ if (isServer) then {
         _fogLevel = 2;
         _overcastLevel = 2;
         
-        titleText["DynamicWeatherEffects v2.00 by Engima", "PLAIN DOWN"];
-
         while {true} do {
             // Sleep a while until next weather change
             sleep floor (_minTimeBetweenWeatherChangesMin * 60 + random ((_maxTimeBetweenWeatherChangesMin - _minTimeBetweenWeatherChangesMin) * 60));
