@@ -40,17 +40,17 @@ enableItemsDropping = 0;
 
 titleParam1="Time Of Day";
 valuesParam1[]={6,9,12,15,18,21,24,3};
-defvalueParam1=24;
+defvalueParam1=6;
 textsParam1[]={"06:00","09:00","12:00","15:00","18:00","21:00","24:00","03:00"};
 
 titleParam2="Friendly AI Skill";
 valuesParam2[]={0,1,2,3};
-defvalueParam2=3;
+defvalueParam2=2;
 textsParam2[]={"Easy","Normal","Hard","Very Hard"};
 
 titleParam3="Enemy AI Skill";
 valuesParam3[]={0,1,2,3};
-defvalueParam3=0;
+defvalueParam3=1;
 textsParam3[]={"Easy","Normal","Hard","Very Hard"};
 
 class CfgMusic

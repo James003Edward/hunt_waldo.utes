@@ -38,6 +38,16 @@ _vehicle addEventHandler ["GetOut", {
     _vehicle setDamage 0;
     _vehicle setVehicleAmmo 1;
     _vehicle setFuel 1;
+    {
+        _gunner = _veh turretUnit _x;
+
+        if (!isNull _gunner && local _gunner) then {
+            _gunner commandTarget objNull;
+            _gunner doTarget objNull;
+            _gunner disableAI "AUTOTARGET";
+            _gunner disableAI "TARGET";
+        };
+    } forEach [[0], [1]];
 
     if (isPlayer _unit && (_this select 1) == "driver") then {
         {
@@ -82,5 +92,13 @@ _vehicle addEventHandler ["GetIn", {
     _vehicle setDamage 0;
     _vehicle setVehicleAmmo 1;
     _vehicle setFuel 1;
+    {
+        _gunner = _veh turretUnit _x;
+
+        if (!isNull _gunner && local _gunner) then {
+            _gunner enableAI "AUTOTARGET";
+            _gunner enableAI "TARGET";
+        };
+    } forEach [[0], [1]];
 }];
 
