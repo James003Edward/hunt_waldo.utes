@@ -52,7 +52,7 @@ class Mission
 	randomSeed=16076502;
 	class Intel
 	{
-		briefingName="coop14 Hunt Waldo 1.6";
+		briefingName="Hunt Waldo 1.6";
 		briefingDescription="by Bon_Inf*";
 		startWeather=0.39999998;
 		forecastWeather=0.25;
@@ -1919,7 +1919,7 @@ class Mission
 			leader=1;
 			skill=0.60000002;
 			text="UH1A";
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item1
 		{
@@ -1940,7 +1940,7 @@ class Mission
 			vehicle="AH1Z";
 			leader=1;
 			skill=0.60000002;
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item3
 		{
@@ -1951,7 +1951,7 @@ class Mission
 			vehicle="HMMWV_MK19";
 			leader=1;
 			skill=0.60000002;
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item4
 		{
@@ -1962,7 +1962,7 @@ class Mission
 			vehicle="HMMWV_TOW";
 			leader=1;
 			skill=0.60000002;
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item5
 		{
@@ -2053,7 +2053,7 @@ class Mission
 			leader=1;
 			skill=0.60000002;
 			text="APC1";
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item13
 		{
@@ -2132,7 +2132,7 @@ class Mission
 			leader=1;
 			skill=0.60000002;
 			text="MH60";
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item21
 		{
@@ -2176,7 +2176,7 @@ class Mission
 			vehicle="AV8B2";
 			lock="UNLOCKED";
 			skill=0.60000002;
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item25
 		{
@@ -2198,7 +2198,7 @@ class Mission
 			leader=1;
 			skill=0.60000002;
 			text="UH1B";
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item27
 		{
@@ -2209,7 +2209,7 @@ class Mission
 			lock="UNLOCKED";
 			skill=1;
 			text="RHIB";
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item28
 		{
@@ -2230,7 +2230,7 @@ class Mission
 			lock="UNLOCKED";
 			skill=1;
 			text="RHIB2";
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item30
 		{
@@ -2271,7 +2271,7 @@ class Mission
 			lock="UNLOCKED";
 			skill=1;
 			text="Zodiac";
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 		class Item34
 		{
@@ -2282,7 +2282,7 @@ class Mission
 			lock="UNLOCKED";
 			skill=1;
 			text="PBX";
-			init="_null=[this] execVM ""scripts\vehicleInit.sqf"";";
+			init="_null = [this,30] execVM ""scripts\vecrespawn.sqf""; _null = [this] execVM ""scripts\vehicleInit.sqf"";";
 		};
 	};
 	class Markers
